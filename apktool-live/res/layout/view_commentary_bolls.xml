@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/view_commentary_bolls_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/text_size_16sp" android:textColor="@color/white" android:id="@id/tv_over_header" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="OVER 48 ENG 9-112 RUNS 6" android:fontFamily="@font/google_sans_medium" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" />
+    <View android:id="@id/view_partition_endover" android:background="@color/white" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/_5adp" android:paddingBottom="@dimen/_5adp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_5adp" android:paddingEnd="@dimen/_5adp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="80.0dip" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/text_size_14sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tv_balls_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" android:text="00.0" android:fontFamily="@font/google_sans_regular" />
+            <TextView android:textSize="@dimen/text_size_14sp" android:textColor="@color/black" android:gravity="center" android:id="@id/tv_balls_run" android:background="@drawable/ball_bg_runs" android:layout_width="40.0dip" android:layout_height="40.0dip" android:text="0" android:fontFamily="@font/google_sans_medium" />
+        </LinearLayout>
+        <TextView android:textSize="@dimen/text_size_14sp" android:textColor="@color/white" android:id="@id/tv_comm_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:fontFamily="@font/google_sans_regular" />
+    </LinearLayout>
+</LinearLayout>

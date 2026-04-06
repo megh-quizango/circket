@@ -1,0 +1,103 @@
+package com.google.android.gms.internal.ads;
+
+import android.app.Activity;
+import android.content.Context;
+import android.view.InputEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import u3.f0;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzgel implements zzgdv {
+    private final ExecutorService zza;
+    private final zzika zzb;
+    private final zzika zzc;
+    private final zzgmz zzd;
+    private final zzika zze;
+    private final zzikv zzf;
+    private final zzgbf zzg;
+
+    public zzgel(ExecutorService executorService, zzika zzikaVar, zzika zzikaVar2, zzgmz zzgmzVar, zzika zzikaVar3, zzikv zzikvVar, zzgbf zzgbfVar) {
+        this.zza = executorService;
+        this.zzb = zzikaVar;
+        this.zzc = zzikaVar2;
+        this.zzd = zzgmzVar;
+        this.zze = zzikaVar3;
+        this.zzf = zzikvVar;
+        this.zzg = zzgbfVar;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final String zza() {
+        return "1.825731049";
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final f0 zzb() {
+        return zzgzo.zzd(new Callable() { // from class: com.google.android.gms.internal.ads.zzgek
+            @Override // java.util.concurrent.Callable
+            public final /* synthetic */ Object call() {
+                this.zza.zzh();
+                return null;
+            }
+        }, this.zza);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final f0 zzc(Context context) {
+        zzgfb zzgfbVarZzh = ((zzgfb) this.zzf.zzb()).zzh(context);
+        zzgfbVarZzh.zzd(this.zzd.zzb());
+        zzgfbVarZzh.zzc(zzaxg.zzj());
+        zzgfbVarZzh.zzb(zzgcc.QUERY);
+        return zzgfbVarZzh.zza().zza().zza();
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final f0 zzd(Context context, String str, View view, Activity activity) {
+        zzgfb zzgfbVarZzh = ((zzgfb) this.zzf.zzb()).zzh(context);
+        zzgfbVarZzh.zzg(view);
+        zzgfbVarZzh.zzf(activity);
+        zzgfbVarZzh.zze(true != this.zzg.zze() ? "" : null);
+        zzgfbVarZzh.zzd(this.zzd.zzc(context, view));
+        zzgfbVarZzh.zzc(zzaxg.zzj());
+        zzgfbVarZzh.zzb(zzgcc.VIEW);
+        return zzgfbVarZzh.zza().zza().zza();
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final f0 zze(Context context, String str, View view, Activity activity) {
+        zzika zzikaVar = this.zze;
+        Map mapZzd = this.zzd.zzd();
+        ((zzget) zzikaVar.zzb()).zzb(mapZzd);
+        zzgfb zzgfbVarZzh = ((zzgfb) this.zzf.zzb()).zzh(context);
+        zzgfbVarZzh.zzg(view);
+        zzgfbVarZzh.zzf(null);
+        zzgfbVarZzh.zze(str);
+        zzgfbVarZzh.zzd(mapZzd);
+        zzgfbVarZzh.zzb(zzgcc.CLICK);
+        zzgfbVarZzh.zzc(zzaxg.zzj());
+        return zzgfbVarZzh.zza().zza().zza();
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final void zzf(InputEvent inputEvent) {
+        if (inputEvent instanceof MotionEvent) {
+            ((zzget) this.zze.zzb()).zza((MotionEvent) inputEvent);
+        }
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgdv
+    public final int zzg() {
+        return 2;
+    }
+
+    public final /* synthetic */ Void zzh() {
+        ((zzgfe) this.zzc.zzb()).zza();
+        ((zzgfx) this.zzb.zzb()).zza();
+        return null;
+    }
+}

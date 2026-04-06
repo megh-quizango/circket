@@ -1,0 +1,40 @@
+package androidx.compose.material3;
+
+import androidx.compose.runtime.Composer;
+import androidx.compose.runtime.RecomposeScopeImplKt;
+import androidx.compose.ui.Modifier;
+import d9.r0;
+import kotlin.jvm.internal.t;
+import s9.e;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes.dex */
+public final class TimePickerKt$TimePicker$1 extends t implements e {
+    final /* synthetic */ int $$changed;
+    final /* synthetic */ int $$default;
+    final /* synthetic */ TimePickerColors $colors;
+    final /* synthetic */ int $layoutType;
+    final /* synthetic */ Modifier $modifier;
+    final /* synthetic */ TimePickerState $state;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public TimePickerKt$TimePicker$1(TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i10, int i11, int i12) {
+        super(2);
+        this.$state = timePickerState;
+        this.$modifier = modifier;
+        this.$colors = timePickerColors;
+        this.$layoutType = i10;
+        this.$$changed = i11;
+        this.$$default = i12;
+    }
+
+    @Override // s9.e
+    public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+        invoke((Composer) obj, ((Number) obj2).intValue());
+        return r0.f1833a;
+    }
+
+    public final void invoke(Composer composer, int i10) {
+        TimePickerKt.m2484TimePickermT9BvqQ(this.$state, this.$modifier, this.$colors, this.$layoutType, composer, RecomposeScopeImplKt.updateChangedFlags(this.$$changed | 1), this.$$default);
+    }
+}

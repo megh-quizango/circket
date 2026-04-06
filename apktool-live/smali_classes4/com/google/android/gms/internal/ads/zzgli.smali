@@ -1,0 +1,61 @@
+.class final synthetic Lcom/google/android/gms/internal/ads/zzgli;
+.super Ljava/lang/Object;
+.source "r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a"
+
+# interfaces
+.implements Ljava/util/function/Function;
+
+
+# instance fields
+.field private final synthetic zza:Lcom/google/android/gms/internal/ads/zzgoe;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/google/android/gms/internal/ads/zzgoe;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzgli;->zza:Lcom/google/android/gms/internal/ads/zzgoe;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic apply(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 2
+
+    .line 1
+    check-cast p1, Ljava/lang/Throwable;
+
+    .line 2
+    .line 3
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzgli;->zza:Lcom/google/android/gms/internal/ads/zzgoe;
+
+    .line 4
+    .line 5
+    const/16 v1, 0x3bcd
+
+    .line 6
+    .line 7
+    invoke-virtual {v0, v1, p1}, Lcom/google/android/gms/internal/ads/zzgoe;->zzd(ILjava/lang/Throwable;)V
+
+    .line 8
+    .line 9
+    .line 10
+    const/4 p1, 0x0
+
+    .line 11
+    new-array p1, p1, [B
+
+    .line 12
+    .line 13
+    return-object p1
+.end method

@@ -1,0 +1,39 @@
+package androidx.media3.common.util;
+
+import android.os.Handler;
+import android.os.Looper;
+import androidx.annotation.Nullable;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes3.dex */
+@UnstableApi
+public class SystemClock implements Clock {
+    @Override // androidx.media3.common.util.Clock
+    public HandlerWrapper createHandler(Looper looper, @Nullable Handler.Callback callback) {
+        return new SystemHandlerWrapper(new Handler(looper, callback));
+    }
+
+    @Override // androidx.media3.common.util.Clock
+    public long currentTimeMillis() {
+        return System.currentTimeMillis();
+    }
+
+    @Override // androidx.media3.common.util.Clock
+    public long elapsedRealtime() {
+        return android.os.SystemClock.elapsedRealtime();
+    }
+
+    @Override // androidx.media3.common.util.Clock
+    public long nanoTime() {
+        return System.nanoTime();
+    }
+
+    @Override // androidx.media3.common.util.Clock
+    public void onThreadBlocked() {
+    }
+
+    @Override // androidx.media3.common.util.Clock
+    public long uptimeMillis() {
+        return android.os.SystemClock.uptimeMillis();
+    }
+}

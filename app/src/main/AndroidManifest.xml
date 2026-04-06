@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name="com.personal.sdk.MyFileApp"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/label"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Base.Theme.LiveCricketHDTV"
+        android:usesCleartextTraffic="true">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
+
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.Ad_SplashActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.splashtheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.FirstPageActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.MainActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.BattingActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.BattingStatsActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.BowlingActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.BowlingStatsActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.FieldingActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.FieldingStatsActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.IplActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.MatchLiveActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.MatchCompleteActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.MatchUpComingActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.SchedulesActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.PlayerDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.StadiumDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.FantasyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.LiveStreamingListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.NoLiveStreamingActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.PredictionListActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.PredictionViewActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.TournamentListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity.WebLiveStreamingActivity"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.personal.sdk.BrowserCustomTab.WebViewCustomAdActivity"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+        <activity
+            android:name="com.personal.sdk.MoreApps.AdRedirectActivity" />
+        <activity
+            android:name="com.personal.sdk.BaseSplashActivity" />
+        <activity
+            android:name="com.personal.sdk.BrowserCustomTab.CustomIntViewActivity"
+            android:exported="true" />
+        <activity
+            android:name="com.personal.sdk.BrowserCustomTab.CustomAppOpenViewActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+        <activity
+            android:name="com.personal.sdk.BrowserCustomTab.CustomTabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.personal.sdk.BrowserCustomTab.RedirectActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="put scheme here" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.App_Query_Data.Activity.HomeCricActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|uiMode"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.App_Query_Data.Activity.MatchSummaryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.App_Query_Data.Activity.SquadsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.App_Query_Data.Activity.StandingsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.Extra_Country"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.InApp_Purchase_Activity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.OneStartActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.Privacy_Policy_Activity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.SelectPlayersActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.SelectTournamentActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.SwipeScreenActivity"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait" />
+
+        <service
+            android:name="com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit.X_Utils.MyFirebaseMessagingService"
+            android:exported="false" />
+    </application>
+
+</manifest>

@@ -1,0 +1,40 @@
+.class public final Lcom/google/android/material/R$interpolator;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static m3_sys_motion_easing_emphasized:I = 0x7f0c0007
+
+.field public static m3_sys_motion_easing_emphasized_accelerate:I = 0x7f0c0008
+
+.field public static m3_sys_motion_easing_emphasized_decelerate:I = 0x7f0c0009
+
+.field public static m3_sys_motion_easing_linear:I = 0x7f0c000a
+
+.field public static m3_sys_motion_easing_standard:I = 0x7f0c000b
+
+.field public static m3_sys_motion_easing_standard_accelerate:I = 0x7f0c000c
+
+.field public static m3_sys_motion_easing_standard_decelerate:I = 0x7f0c000d
+
+.field public static mtrl_fast_out_linear_in:I = 0x7f0c000e
+
+.field public static mtrl_fast_out_slow_in:I = 0x7f0c000f
+
+.field public static mtrl_linear:I = 0x7f0c0010
+
+.field public static mtrl_linear_out_slow_in:I = 0x7f0c0011
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

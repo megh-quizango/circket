@@ -1,0 +1,15 @@
+package com.instagram.common.viewpoint.core;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.ii, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: assets.dex */
+public class C2108ii extends N2 {
+    public final /* synthetic */ C2104id A00;
+
+    public C2108ii(C2104id c2104id) {
+        this.A00 = c2104id;
+    }
+}

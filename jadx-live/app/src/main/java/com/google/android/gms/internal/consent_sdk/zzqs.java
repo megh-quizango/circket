@@ -1,0 +1,34 @@
+package com.google.android.gms.internal.consent_sdk;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzqs {
+    static final Charset zza = Charset.forName("UTF-8");
+    public static final byte[] zzb;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        zzb = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new zzpn(bArr, 0, 0, false, null).zza(0);
+        } catch (zzqu e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static int zza(boolean z10) {
+        return z10 ? 1231 : 1237;
+    }
+
+    public static int zzb(int i10, byte[] bArr, int i11, int i12) {
+        for (int i13 = 0; i13 < i12; i13++) {
+            i10 = (i10 * 31) + bArr[i13];
+        }
+        return i10;
+    }
+}

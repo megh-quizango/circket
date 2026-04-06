@@ -1,0 +1,48 @@
+package com.instagram.common.viewpoint.core;
+
+import com.facebook.ads.Ad;
+import com.facebook.ads.AdError;
+import com.facebook.ads.RewardedVideoAdListener;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: loaded from: assets.dex */
+public class OI implements RewardedVideoAdListener {
+    public final /* synthetic */ C2103ib A00;
+
+    public OI(C2103ib c2103ib) {
+        this.A00 = c2103ib;
+    }
+
+    @Override // com.facebook.ads.AdListener
+    public final void onAdClicked(Ad ad) {
+    }
+
+    @Override // com.facebook.ads.AdListener
+    public final void onAdLoaded(Ad ad) {
+        this.A00.A00.A07.onAdLoaded(this.A00.A00.A08.A6k());
+    }
+
+    @Override // com.facebook.ads.AdListener
+    public final void onError(Ad ad, AdError adError) {
+        this.A00.A00.A02 = null;
+        ((AbstractC2155jd) this.A00.A00.A03).A2J(false);
+        this.A00.A00.A07.onAdLoaded(this.A00.A00.A08.A6k());
+    }
+
+    @Override // com.facebook.ads.AdListener
+    public final void onLoggingImpression(Ad ad) {
+    }
+
+    @Override // com.facebook.ads.RewardedVideoAdListener
+    public final void onRewardedVideoClosed() {
+        this.A00.A00.A07.onRewardedVideoClosed();
+    }
+
+    @Override // com.facebook.ads.RewardedVideoAdListener
+    public final void onRewardedVideoCompleted() {
+        this.A00.A00.A07.onRewardedVideoCompleted();
+    }
+}

@@ -1,0 +1,17 @@
+package com.instagram.common.viewpoint.core;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.lC, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: assets.dex */
+public final class C2249lC extends H2 {
+    public C2249lC(AnonymousClass53 anonymousClass53, long j10, long j11) {
+        super(new C2347mz(), new C2250lD(anonymousClass53), j10, 0L, j10 + 1, 0L, j11, 188L, 1000);
+    }
+
+    public static int A00(byte[] bArr, int i10) {
+        return ((bArr[i10] & 255) << 24) | ((bArr[i10 + 1] & 255) << 16) | ((bArr[i10 + 2] & 255) << 8) | (bArr[i10 + 3] & 255);
+    }
+}

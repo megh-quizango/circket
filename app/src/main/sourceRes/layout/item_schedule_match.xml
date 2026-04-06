@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:background="@drawable/back_round_5" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="@dimen/_210sdp" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:paddingStart="12.0dip" android:paddingEnd="12.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="5.0dip" android:backgroundTint="@color/colorMain"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="12.0sp" android:textColor="@color/light" android:id="@id/txt_item_matchNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/match_no" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/img_dot" android:padding="0.0dip" android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/ic_location" android:layout_centerVertical="true" android:layout_marginStart="@dimen/_10sdp" android:layout_toEndOf="@id/txt_item_matchNo" app:tint="@color/colorHeader" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_venue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/series_name" android:maxLines="1" android:layout_centerVertical="true" android:layout_marginStart="3.0dip" android:layout_marginEnd="5.0dip" android:layout_toEndOf="@id/img_dot" />
+    </RelativeLayout>
+    <View android:background="@drawable/divider" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="5.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@drawable/back_round_5" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:weightSum="10.0" android:backgroundTint="@color/colorSub">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="10.0">
+            <androidx.cardview.widget.CardView android:layout_width="0.0dip" android:layout_height="20.0dip" android:layout_margin="5.0dip" android:layout_weight="1.2" app:cardBackgroundColor="@color/white">
+                <androidx.cardview.widget.CardView android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:layout_gravity="center" android:id="@id/img_item_h_flag" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_flag" android:scaleType="fitXY" />
+                </androidx.cardview.widget.CardView>
+            </androidx.cardview.widget.CardView>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_h_team" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/team" android:layout_weight="3.8" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_date" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="5.0" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:weightSum="10.0">
+            <androidx.cardview.widget.CardView android:layout_width="0.0dip" android:layout_height="20.0dip" android:layout_margin="5.0dip" android:layout_weight="1.2" app:cardBackgroundColor="@color/white">
+                <androidx.cardview.widget.CardView android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:layout_gravity="center" android:id="@id/img_item_a_flag" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_flag" android:scaleType="fitXY" />
+                </androidx.cardview.widget.CardView>
+            </androidx.cardview.widget.CardView>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_a_team" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/team" android:layout_weight="3.8" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_time" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="5.0" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:background="@drawable/back_round_5" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:backgroundTint="@color/colorSub">
+        <TextView android:textSize="12.0sp" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_item_matchStatus" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="20.0dip" android:maxLines="1" android:paddingHorizontal="10.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="vertical" android:id="@id/ll_prediction" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="11.0sp" android:id="@id/txt_home_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentStart="true" />
+            <TextView android:textSize="11.0sp" android:textColor="@color/light" android:id="@id/txt_tie_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:textAllCaps="true" />
+            <TextView android:textSize="11.0sp" android:id="@id/txt_away_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <com.livetv.crickets.allmatchs.hd.tv.ConstantData.CustomProgressBar android:id="@id/customProgressBar" android:layout_width="fill_parent" android:layout_height="13.0dip" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:progress="@null" android:progressBackgroundTint="@color/transperent_0" />
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="11.0sp" android:id="@id/txt_home" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentStart="true" />
+            <TextView android:textSize="11.0sp" android:textColor="@color/light" android:id="@id/txt_tie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tie" android:layout_centerInParent="true" android:textAllCaps="true" />
+            <TextView android:textSize="11.0sp" android:id="@id/txt_away" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+    </LinearLayout>
+    <RelativeLayout android:orientation="horizontal" android:id="@id/rl_no_projection" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@id/card_loader" android:layout_width="37.0dip" android:layout_height="37.0dip" android:src="@drawable/icon_loader" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/roundedImageViewRounded" app:strokeWidth="0.0dip" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/card_loader">
+            <TextView android:textSize="10.0sp" android:textColor="@color/light" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="Win Projections to be updated soon" android:layout_marginHorizontal="10.0dip" />
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

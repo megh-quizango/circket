@@ -1,0 +1,28 @@
+package com.instagram.common.viewpoint.core;
+
+import java.util.ArrayList;
+import org.json.JSONObject;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.dK, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: assets.dex */
+public class C1782dK {
+    public final String A00;
+    public final ArrayList<String> A01;
+    public final ArrayList<String> A02;
+    public final ArrayList<String> A03;
+    public final JSONObject A04;
+    public final boolean A05;
+
+    public C1782dK(JSONObject jSONObject, String str, ArrayList<String> imageUrls, ArrayList<String> videoUrls, ArrayList<String> fileUrls, boolean z10) {
+        this.A04 = jSONObject;
+        this.A00 = str;
+        this.A02 = imageUrls;
+        this.A03 = videoUrls;
+        this.A01 = fileUrls;
+        this.A05 = z10;
+    }
+}

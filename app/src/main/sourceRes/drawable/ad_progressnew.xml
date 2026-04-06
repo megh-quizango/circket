@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/progress">
+        <rotate android:toDegrees="360.0">
+            <shape android:shape="ring" android:innerRadiusRatio="3.0" android:thicknessRatio="20.0" android:thickness="4.0dip">
+                <solid android:color="#ff000000" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

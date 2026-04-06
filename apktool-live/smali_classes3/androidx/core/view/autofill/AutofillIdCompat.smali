@@ -1,0 +1,71 @@
+.class public Landroidx/core/view/autofill/AutofillIdCompat;
+.super Ljava/lang/Object;
+.source "r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a"
+
+
+# instance fields
+.field private final mWrappedObj:Ljava/lang/Object;
+
+
+# direct methods
+.method private constructor <init>(Landroid/view/autofill/AutofillId;)V
+    .locals 0
+    .annotation build Landroidx/annotation/RequiresApi;
+        value = 0x1a
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Landroidx/core/view/autofill/AutofillIdCompat;->mWrappedObj:Ljava/lang/Object;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public static toAutofillIdCompat(Landroid/view/autofill/AutofillId;)Landroidx/core/view/autofill/AutofillIdCompat;
+    .locals 1
+    .annotation build Landroidx/annotation/RequiresApi;
+        value = 0x1a
+    .end annotation
+
+    .line 1
+    new-instance v0, Landroidx/core/view/autofill/AutofillIdCompat;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Landroidx/core/view/autofill/AutofillIdCompat;-><init>(Landroid/view/autofill/AutofillId;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public toAutofillId()Landroid/view/autofill/AutofillId;
+    .locals 1
+    .annotation build Landroidx/annotation/RequiresApi;
+        value = 0x1a
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Landroidx/core/view/autofill/AutofillIdCompat;->mWrappedObj:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Landroidx/compose/ui/graphics/e;->p(Ljava/lang/Object;)Landroid/view/autofill/AutofillId;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    return-object v0
+.end method

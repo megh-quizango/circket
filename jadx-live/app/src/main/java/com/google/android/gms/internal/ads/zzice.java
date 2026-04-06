@@ -1,0 +1,38 @@
+package com.google.android.gms.internal.ads;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzice {
+    static final Charset zza = Charset.forName("UTF-8");
+    public static final byte[] zzb;
+    public static final ByteBuffer zzc;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        zzb = bArr;
+        zzc = ByteBuffer.wrap(bArr);
+        zziaq.zzG(bArr, 0, 0, false);
+    }
+
+    public static Object zza(Object obj, String str) {
+        if (obj != null) {
+            return obj;
+        }
+        throw new NullPointerException(str);
+    }
+
+    public static int zzb(boolean z10) {
+        return z10 ? 1231 : 1237;
+    }
+
+    public static int zzc(int i10, byte[] bArr, int i11, int i12) {
+        for (int i13 = i11; i13 < i11 + i12; i13++) {
+            i10 = (i10 * 31) + bArr[i13];
+        }
+        return i10;
+    }
+}

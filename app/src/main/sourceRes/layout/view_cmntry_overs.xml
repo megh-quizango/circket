@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/view_cmntry_overs_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/text_size_16sp" android:textColor="@color/dark_text_white" android:id="@id/tv_over_header" android:background="@color/card_color" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="OVER 48 ENG 9-112 RUNS 6" android:fontFamily="@font/google_sans_medium" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView_balls" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" />
+</LinearLayout>

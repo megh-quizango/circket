@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/lltoolBar" android:background="@color/colorSub" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="?actionBarSize" android:paddingStart="10.0dip" android:paddingEnd="10.0dip">
+        <ImageView android:id="@id/img_back" android:layout_width="25.0dip" android:layout_height="wrap_content" android:src="@drawable/ic_back" app:tint="@color/light" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/light" android:ellipsize="end" android:gravity="center" android:id="@id/txt_toolbar_title" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="Upcoming Schedule" android:maxLines="1" android:layout_marginHorizontal="10.0dip" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.tabs.TabLayout android:id="@id/tabLayout_schedule" android:background="@color/colorSub" android:layout_width="fill_parent" android:layout_height="wrap_content" app:tabGravity="center" app:tabIndicatorColor="@color/colorHeader" app:tabIndicatorHeight="3.0dip" app:tabSelectedTextColor="@color/colorHeader" app:tabTextColor="@color/light" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <androidx.viewpager2.widget.ViewPager2 android:id="@id/frame_schedule" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/llAds" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <include layout="@layout/ad_banner" />
+    </LinearLayout>
+</LinearLayout>

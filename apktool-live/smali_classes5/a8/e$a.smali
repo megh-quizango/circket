@@ -1,0 +1,82 @@
+.class public final La8/e$a;
+.super Lkotlin/jvm/internal/t;
+.source "r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a"
+
+# interfaces
+.implements Ls9/a;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = La8/e;-><init>(Lo5/b;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# static fields
+.field public static final INSTANCE:La8/e$a;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    new-instance v0, La8/e$a;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, La8/e$a;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, La8/e$a;->INSTANCE:La8/e$a;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/t;-><init>(I)V
+
+    .line 3
+    .line 4
+    .line 5
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()La8/d;
+    .locals 1
+
+    .line 2
+    new-instance v0, La8/d;
+
+    invoke-direct {v0}, La8/d;-><init>()V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic invoke()Ljava/lang/Object;
+    .locals 1
+
+    .line 1
+    invoke-virtual {p0}, La8/e$a;->invoke()La8/d;
+
+    move-result-object v0
+
+    return-object v0
+.end method

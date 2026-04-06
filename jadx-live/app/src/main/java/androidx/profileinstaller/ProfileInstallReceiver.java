@@ -1,0 +1,109 @@
+package androidx.profileinstaller;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.os.Process;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.profileinstaller.ProfileInstaller;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes3.dex */
+public class ProfileInstallReceiver extends BroadcastReceiver {
+
+    @NonNull
+    public static final String ACTION_BENCHMARK_OPERATION = "androidx.profileinstaller.action.BENCHMARK_OPERATION";
+
+    @NonNull
+    public static final String ACTION_INSTALL_PROFILE = "androidx.profileinstaller.action.INSTALL_PROFILE";
+
+    @NonNull
+    public static final String ACTION_SAVE_PROFILE = "androidx.profileinstaller.action.SAVE_PROFILE";
+
+    @NonNull
+    public static final String ACTION_SKIP_FILE = "androidx.profileinstaller.action.SKIP_FILE";
+
+    @NonNull
+    private static final String EXTRA_BENCHMARK_OPERATION = "EXTRA_BENCHMARK_OPERATION";
+
+    @NonNull
+    private static final String EXTRA_BENCHMARK_OPERATION_DROP_SHADER_CACHE = "DROP_SHADER_CACHE";
+
+    @NonNull
+    private static final String EXTRA_SKIP_FILE_OPERATION = "EXTRA_SKIP_FILE_OPERATION";
+
+    @NonNull
+    private static final String EXTRA_SKIP_FILE_OPERATION_DELETE = "DELETE_SKIP_FILE";
+
+    @NonNull
+    private static final String EXTRA_SKIP_FILE_OPERATION_WRITE = "WRITE_SKIP_FILE";
+
+    /* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+    public class ResultDiagnostics implements ProfileInstaller.DiagnosticsCallback {
+        public ResultDiagnostics() {
+        }
+
+        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        public void onDiagnosticReceived(int i10, @Nullable Object obj) {
+            ProfileInstaller.LOG_DIAGNOSTICS.onDiagnosticReceived(i10, obj);
+        }
+
+        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        public void onResultReceived(int i10, @Nullable Object obj) {
+            ProfileInstaller.LOG_DIAGNOSTICS.onResultReceived(i10, obj);
+            ProfileInstallReceiver.this.setResultCode(i10);
+        }
+    }
+
+    public static void saveProfile(@NonNull ProfileInstaller.DiagnosticsCallback diagnosticsCallback) {
+        Process.sendSignal(Process.myPid(), 10);
+        diagnosticsCallback.onResultReceived(12, null);
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public void onReceive(@NonNull Context context, @Nullable Intent intent) throws PackageManager.NameNotFoundException {
+        Bundle extras;
+        if (intent == null) {
+            return;
+        }
+        String action = intent.getAction();
+        if (ACTION_INSTALL_PROFILE.equals(action)) {
+            ProfileInstaller.writeProfile(context, new androidx.arch.core.executor.a(2), new ResultDiagnostics(), true);
+            return;
+        }
+        if (ACTION_SKIP_FILE.equals(action)) {
+            Bundle extras2 = intent.getExtras();
+            if (extras2 != null) {
+                String string = extras2.getString(EXTRA_SKIP_FILE_OPERATION);
+                if (EXTRA_SKIP_FILE_OPERATION_WRITE.equals(string)) {
+                    ProfileInstaller.writeSkipFile(context, new androidx.arch.core.executor.a(2), new ResultDiagnostics());
+                    return;
+                } else {
+                    if (EXTRA_SKIP_FILE_OPERATION_DELETE.equals(string)) {
+                        ProfileInstaller.deleteSkipFile(context, new androidx.arch.core.executor.a(2), new ResultDiagnostics());
+                        return;
+                    }
+                    return;
+                }
+            }
+            return;
+        }
+        if (ACTION_SAVE_PROFILE.equals(action)) {
+            saveProfile(new ResultDiagnostics());
+            return;
+        }
+        if (!ACTION_BENCHMARK_OPERATION.equals(action) || (extras = intent.getExtras()) == null) {
+            return;
+        }
+        String string2 = extras.getString(EXTRA_BENCHMARK_OPERATION);
+        ResultDiagnostics resultDiagnostics = new ResultDiagnostics();
+        if (EXTRA_BENCHMARK_OPERATION_DROP_SHADER_CACHE.equals(string2)) {
+            BenchmarkOperation.dropShaderCache(context, resultDiagnostics);
+        } else {
+            resultDiagnostics.onResultReceived(16, null);
+        }
+    }
+}

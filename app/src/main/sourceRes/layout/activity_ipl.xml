@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_above="@id/llBottom2">
+        <LinearLayout android:orientation="horizontal" android:id="@id/lltoolBar" android:background="@color/colorSub" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="?actionBarSize" android:paddingStart="10.0dip" android:paddingEnd="0.0dip">
+            <ImageView android:id="@id/img_back" android:layout_width="30.0dip" android:layout_height="wrap_content" android:src="@drawable/ic_back" />
+            <TextView android:textSize="17.0sp" android:textColor="@color/textWhite" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/txt_title" android:layout_width="fill_parent" android:layout_height="fill_parent" android:maxLines="1" android:paddingStart="20.0dip" android:paddingEnd="20.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.tabs.TabLayout android:layout_gravity="bottom" android:id="@id/tabLayout" android:background="@color/colorSub" android:layout_width="fill_parent" android:layout_height="fill_parent" app:tabIndicatorColor="@color/colorHeader" app:tabMode="scrollable" app:tabSelectedTextColor="@color/colorHeader" app:tabTextColor="@color/light" style="@style/customTabLayoutIpl" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <FrameLayout android:id="@id/frameLayout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <androidx.viewpager2.widget.ViewPager2 android:id="@id/view_pager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/llBottom2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+</RelativeLayout>

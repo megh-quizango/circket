@@ -1,0 +1,78 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.HandlerThread;
+import android.os.Looper;
+import androidx.annotation.GuardedBy;
+import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+@RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
+public final class zzme {
+    private final Object zza;
+
+    @Nullable
+    @GuardedBy("lock")
+    private Looper zzb;
+
+    @Nullable
+    @GuardedBy("lock")
+    private HandlerThread zzc;
+
+    @GuardedBy("lock")
+    private int zzd;
+
+    public zzme() {
+        throw null;
+    }
+
+    public final Looper zza() {
+        Looper looper;
+        synchronized (this.zza) {
+            try {
+                if (this.zzb == null) {
+                    boolean z10 = false;
+                    if (this.zzd == 0 && this.zzc == null) {
+                        z10 = true;
+                    }
+                    zzgrc.zzi(z10);
+                    HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
+                    this.zzc = handlerThread;
+                    handlerThread.start();
+                    this.zzb = this.zzc.getLooper();
+                }
+                this.zzd++;
+                looper = this.zzb;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        return looper;
+    }
+
+    public final void zzb() {
+        HandlerThread handlerThread;
+        synchronized (this.zza) {
+            try {
+                zzgrc.zzi(this.zzd > 0);
+                int i10 = this.zzd - 1;
+                this.zzd = i10;
+                if (i10 == 0 && (handlerThread = this.zzc) != null) {
+                    handlerThread.quit();
+                    this.zzc = null;
+                    this.zzb = null;
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    public zzme(@Nullable Looper looper) {
+        this.zza = new Object();
+        this.zzb = null;
+        this.zzc = null;
+        this.zzd = 0;
+    }
+}

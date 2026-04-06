@@ -1,0 +1,20 @@
+package androidx.compose.ui.platform;
+
+import android.content.ClipDescription;
+import androidx.compose.runtime.internal.StabilityInferred;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes.dex */
+@StabilityInferred(parameters = 0)
+public final class ClipMetadata {
+    public static final int $stable = 8;
+    private final ClipDescription clipDescription;
+
+    public ClipMetadata(ClipDescription clipDescription) {
+        this.clipDescription = clipDescription;
+    }
+
+    public final ClipDescription getClipDescription() {
+        return this.clipDescription;
+    }
+}

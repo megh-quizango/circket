@@ -1,0 +1,25 @@
+package androidx.core.app;
+
+import android.os.Bundle;
+import android.os.IBinder;
+import androidx.annotation.ReplaceWith;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes3.dex */
+@Deprecated
+public final class BundleCompat {
+    private BundleCompat() {
+    }
+
+    @ReplaceWith(expression = "bundle.getBinder(key)")
+    @Deprecated
+    public static IBinder getBinder(Bundle bundle, String str) {
+        return bundle.getBinder(str);
+    }
+
+    @ReplaceWith(expression = "bundle.putBinder(key, binder)")
+    @Deprecated
+    public static void putBinder(Bundle bundle, String str, IBinder iBinder) {
+        bundle.putBinder(str, iBinder);
+    }
+}

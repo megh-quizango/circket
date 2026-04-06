@@ -1,0 +1,9 @@
+package com.bumptech.glide;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class R$id {
+    public static int glide_custom_view_target_tag = 2131362172;
+
+    private R$id() {
+    }
+}

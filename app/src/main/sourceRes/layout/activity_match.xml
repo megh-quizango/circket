@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="?actionBarSize" android:paddingStart="10.0dip" android:paddingEnd="10.0dip">
+        <ImageView android:id="@id/img_back" android:layout_width="25.0dip" android:layout_height="wrap_content" android:src="@drawable/ic_back" app:tint="@color/light" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/light" android:ellipsize="end" android:gravity="center" android:id="@id/txt_toolbar_title" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:maxLines="1" android:layout_toEndOf="@id/img_back" android:layout_marginHorizontal="10.0dip" />
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="7.0dip" android:layout_marginHorizontal="10.0dip">
+        <LinearLayout android:background="@drawable/back_round_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:backgroundTint="@color/colorLive">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/textDark" android:paddingLeft="@dimen/_25sdp" android:paddingTop="@dimen/_3sdp" android:paddingRight="@dimen/_25sdp" android:paddingBottom="@dimen/_3sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LIVE" android:paddingHorizontal="@dimen/_25sdp" android:paddingVertical="@dimen/_3sdp" />
+        </LinearLayout>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip" android:paddingHorizontal="8.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_ma_live" android:background="@drawable/bg_match_live" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:visibility="gone" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:backgroundTint="@color/colorLive" android:paddingHorizontal="10.0dip">
+            <View android:background="@drawable/bg_match_live" android:layout_width="7.0dip" android:layout_height="7.0dip" android:backgroundTint="@color/white" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@id/txt_ma_live" android:paddingLeft="10.0dip" android:paddingTop="3.0dip" android:paddingRight="10.0dip" android:paddingBottom="3.0dip" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/live" android:textAllCaps="true" android:paddingHorizontal="10.0dip" android:paddingVertical="3.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@drawable/back_round_10" android:clickable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:weightSum="10.0" android:backgroundTint="@color/colorSub">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_match_detail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" />
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_ma_matchStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" android:text="@string/match_status" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/back_round_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="7.0dip" android:layout_marginRight="7.0dip" android:weightSum="10.0" android:backgroundTint="@color/colorSub" android:layout_marginHorizontal="7.0dip">
+            <com.google.android.material.tabs.TabLayout android:id="@id/TabLayout_ma" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginHorizontal="3.0dip" app:layout_scrollFlags="scroll|enterAlways" app:tabIndicatorColor="@color/colorHeader" app:tabMode="scrollable" app:tabSelectedTextColor="@color/colorHeader" app:tabTextColor="@color/light" style="@style/customTabLayout" />
+        </LinearLayout>
+        <androidx.viewpager.widget.ViewPager android:id="@id/ViewPager_ma" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+</LinearLayout>

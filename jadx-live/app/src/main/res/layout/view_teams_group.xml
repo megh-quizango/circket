@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/view_teams_group_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="@dimen/text_size_16sp"
+        android:textColor="@color/dark_text_white"
+        android:gravity="center"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tv_group_nm"
+        android:background="@color/card_color"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:text="Team"
+        android:fontFamily="@font/google_sans_medium"/>
+</LinearLayout>

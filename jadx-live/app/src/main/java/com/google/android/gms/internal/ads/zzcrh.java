@@ -1,0 +1,50 @@
+package com.google.android.gms.internal.ads;
+
+import android.content.Context;
+import android.text.TextUtils;
+import android.webkit.CookieManager;
+import androidx.annotation.Nullable;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzcrh implements zzcql {
+
+    @Nullable
+    private final CookieManager zza;
+
+    public zzcrh(Context context) {
+        this.zza = com.google.android.gms.ads.internal.zzt.zzf().zza(context);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzcql
+    public final void zza(Map map) {
+        CookieManager cookieManager = this.zza;
+        if (cookieManager == null) {
+            return;
+        }
+        if (((String) map.get("clear")) == null) {
+            String str = (String) map.get("cookie");
+            if (TextUtils.isEmpty(str)) {
+                return;
+            }
+            cookieManager.setCookie((String) com.google.android.gms.ads.internal.client.zzbd.zzc().zzd(zzbhe.zzbu), str);
+            return;
+        }
+        String str2 = (String) com.google.android.gms.ads.internal.client.zzbd.zzc().zzd(zzbhe.zzbu);
+        String cookie = cookieManager.getCookie(str2);
+        if (cookie != null) {
+            List listZze = zzgrr.zza(zzgqq.zzc(';')).zze(cookie);
+            for (int i10 = 0; i10 < listZze.size(); i10++) {
+                Iterator it = zzgrr.zza(zzgqq.zzc('=')).zzd((String) listZze.get(i10)).iterator();
+                it.getClass();
+                if (!it.hasNext()) {
+                    throw new IndexOutOfBoundsException(com.google.android.gms.ads.internal.client.a.j(new StringBuilder(String.valueOf(0).length() + 70), "position (0) must be less than the number of elements that remained (", 0, ")"));
+                }
+                cookieManager.setCookie(str2, String.valueOf((String) it.next()).concat(String.valueOf((String) com.google.android.gms.ads.internal.client.zzbd.zzc().zzd(zzbhe.zzbg))));
+            }
+        }
+    }
+}

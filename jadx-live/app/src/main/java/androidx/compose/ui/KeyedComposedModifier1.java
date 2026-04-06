@@ -1,0 +1,42 @@
+package androidx.compose.ui;
+
+import androidx.compose.runtime.Stable;
+import kotlin.jvm.internal.s;
+import s9.c;
+import s9.f;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes.dex */
+@Stable
+final class KeyedComposedModifier1 extends ComposedModifier {
+    private final String fqName;
+    private final Object key1;
+
+    public KeyedComposedModifier1(String str, Object obj, c cVar, f fVar) {
+        super(cVar, fVar);
+        this.fqName = str;
+        this.key1 = obj;
+    }
+
+    public boolean equals(Object obj) {
+        if (!(obj instanceof KeyedComposedModifier1)) {
+            return false;
+        }
+        KeyedComposedModifier1 keyedComposedModifier1 = (KeyedComposedModifier1) obj;
+        return s.b(this.fqName, keyedComposedModifier1.fqName) && s.b(this.key1, keyedComposedModifier1.key1);
+    }
+
+    public final String getFqName() {
+        return this.fqName;
+    }
+
+    public final Object getKey1() {
+        return this.key1;
+    }
+
+    public int hashCode() {
+        int iHashCode = this.fqName.hashCode() * 31;
+        Object obj = this.key1;
+        return iHashCode + (obj != null ? obj.hashCode() : 0);
+    }
+}

@@ -1,0 +1,39 @@
+package com.google.firebase.database;
+
+import androidx.annotation.NonNull;
+import com.google.firebase.database.core.ServerValues;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes5.dex */
+public class ServerValue {
+
+    @NonNull
+    public static final Map<String, String> TIMESTAMP = createScalarServerValuePlaceholder(ServerValues.NAME_OP_TIMESTAMP);
+
+    private static Map<String, Map<String, Object>> createParameterizedServerValuePlaceholder(String str, Object obj) {
+        HashMap map = new HashMap();
+        map.put(str, obj);
+        HashMap map2 = new HashMap();
+        map2.put(ServerValues.NAME_SUBKEY_SERVERVALUE, Collections.unmodifiableMap(map));
+        return Collections.unmodifiableMap(map2);
+    }
+
+    private static Map<String, String> createScalarServerValuePlaceholder(String str) {
+        HashMap map = new HashMap();
+        map.put(ServerValues.NAME_SUBKEY_SERVERVALUE, str);
+        return Collections.unmodifiableMap(map);
+    }
+
+    @NonNull
+    public static final Object increment(long j10) {
+        return createParameterizedServerValuePlaceholder(ServerValues.NAME_OP_INCREMENT, Long.valueOf(j10));
+    }
+
+    @NonNull
+    public static final Object increment(double d) {
+        return createParameterizedServerValuePlaceholder(ServerValues.NAME_OP_INCREMENT, Double.valueOf(d));
+    }
+}

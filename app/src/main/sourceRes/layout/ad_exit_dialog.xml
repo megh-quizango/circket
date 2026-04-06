@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="bottom" android:layout_gravity="bottom" android:orientation="vertical" android:background="@drawable/ic_ad_dialog_box_shape3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:elevation="@dimen/_10sdp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_5sdp" android:layout_marginTop="@dimen/_7sdp" android:layout_marginRight="@dimen/_5sdp" android:layout_marginBottom="@dimen/_3sdp">
+                <ImageView android:layout_gravity="center" android:id="@id/native_space_img" android:layout_width="wrap_content" android:layout_height="wrap_content" android:adjustViewBounds="true" />
+                <com.facebook.ads.NativeAdLayout android:layout_gravity="center" android:id="@id/native_container" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/llExit" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="@dimen/_47sdp" android:layout_below="@id/message">
+            <TextView android:textSize="@dimen/_13ssp" android:textStyle="bold" android:textColor="#ff0f1222" android:gravity="center" android:id="@id/tvExit" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Tap here to exit" android:textAllCaps="true" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llExit1" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/message">
+            <TextView android:textSize="@dimen/_14sdp" android:textColor="@color/white" android:ellipsize="marquee" android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_10sdp" android:layout_marginRight="@dimen/_10sdp" android:layout_marginBottom="@dimen/_8sdp" android:text="Do you want to exit this app?" android:singleLine="true" android:layout_weight="1.0" android:marqueeRepeatLimit="marquee_forever" android:fontFamily="@font/ad_medium" android:layout_marginHorizontal="@dimen/_10sdp" />
+            <LinearLayout android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp">
+                <TextView android:textSize="14.0sp" android:textColor="#ff0f1222" android:gravity="center" android:layout_gravity="center" android:id="@id/btn_exit" android:background="@drawable/ic_ad_button_bg" android:paddingTop="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="45.0dip" android:layout_marginLeft="@dimen/_30sdp" android:layout_marginRight="@dimen/_5sdp" android:adjustViewBounds="true" android:text="Yes" android:layout_weight="1.0" android:layout_centerHorizontal="true" android:fontFamily="@font/fomi_poppins_semibold" android:paddingVertical="@dimen/_10sdp" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff0f1222" android:gravity="center" android:layout_gravity="center" android:id="@id/no" android:background="@drawable/ic_ad_button_bg4" android:paddingTop="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:layout_width="fill_parent" android:layout_height="45.0dip" android:layout_marginLeft="@dimen/_5sdp" android:layout_marginRight="@dimen/_30sdp" android:adjustViewBounds="true" android:text="No" android:layout_weight="1.0" android:layout_centerHorizontal="true" android:fontFamily="@font/fomi_poppins_semibold" android:paddingVertical="@dimen/_10sdp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

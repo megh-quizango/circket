@@ -1,0 +1,38 @@
+.class public final Landroidx/collection/DoubleSetKt;
+.super Ljava/lang/Object;
+.source "r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a"
+
+
+# static fields
+.field private static final EmptyDoubleArray:[D
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    new-array v0, v0, [D
+
+    .line 3
+    .line 4
+    sput-object v0, Landroidx/collection/DoubleSetKt;->EmptyDoubleArray:[D
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public static final getEmptyDoubleArray()[D
+    .locals 1
+
+    .line 1
+    sget-object v0, Landroidx/collection/DoubleSetKt;->EmptyDoubleArray:[D
+
+    .line 2
+    .line 3
+    return-object v0
+.end method

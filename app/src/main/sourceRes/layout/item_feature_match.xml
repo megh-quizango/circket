@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_horizontal" android:layout_gravity="center" android:background="@drawable/back_score" android:layout_width="fill_parent" android:layout_height="310.0dip" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:layout_marginStart="7.0dip" android:layout_marginEnd="7.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/ll_item_fm" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="12.0dip" android:layout_marginBottom="10.0dip" android:layout_centerVertical="true" android:layout_marginHorizontal="12.0dip" android:layout_marginVertical="10.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/colorHeader" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/txt_item_fm_seriesName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/series_name" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <TextView android:textSize="10.0sp" android:textColor="@color/light" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/txt_item_fm_live" android:background="@drawable/bg_match_live" android:paddingLeft="15.0dip" android:paddingTop="1.0dip" android:paddingRight="15.0dip" android:paddingBottom="1.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/live" android:textAllCaps="true" android:backgroundTint="@color/colorLive" android:paddingHorizontal="15.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_item_fm_matchNo" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/match_no" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_item_fm_matchType" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/match_type" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_location" app:tint="@color/colorHeader" />
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/light" android:layout_gravity="center_vertical" android:id="@id/txt_item_fm_venue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/venue" android:layout_marginStart="7.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_score" android:background="@drawable/back_round_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:weightSum="10.0" android:backgroundTint="@color/colorMain">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_feature_team" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ll_score_" android:background="@drawable/back_round_10" android:padding="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:backgroundTint="@color/colorMain">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <com.google.android.material.imageview.ShapeableImageView android:id="@id/img_item_h_flag" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/icon_flag" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/roundedImageViewRounded" app:strokeWidth="0.0dip" />
+                        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_h_team" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="@string/team" android:layout_marginHorizontal="10.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <com.google.android.material.imageview.ShapeableImageView android:id="@id/img_item_a_flag" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/icon_flag" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/roundedImageViewRounded" app:strokeWidth="0.0dip" />
+                        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_item_a_team" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="@string/team" android:layout_marginHorizontal="10.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_item_time" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="start time" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/back_round_5" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="7.0dip" android:backgroundTint="@color/colorMain">
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center" android:id="@id/txt_item_fm_matchStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" android:text="@string/match_status" android:maxLines="1" />
+        </LinearLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/rl_player_of_the_match" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <com.google.android.material.imageview.ShapeableImageView android:id="@id/img_playerOfTheMatchImage" android:background="@color/white" android:layout_width="35.0dip" android:layout_height="35.0dip" android:src="@drawable/player_dummy" android:layout_centerVertical="true" app:shapeAppearanceOverlay="@style/roundedImageViewRounded" app:strokeWidth="0.0dip" />
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/img_playerOfTheMatchImage">
+                <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/light" android:gravity="center_vertical" android:id="@id/txt_playerOfTheMatchName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip" />
+                <TextView android:textSize="10.0sp" android:textColor="@color/light" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:layout_marginBottom="5.0dip" android:text="Player of the Match" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip" />
+            </LinearLayout>
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/rl_no_projection" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <com.google.android.material.imageview.ShapeableImageView android:id="@id/card_loader" android:layout_width="35.0dip" android:layout_height="35.0dip" android:src="@drawable/icon_loader" android:layout_centerVertical="true" app:shapeAppearanceOverlay="@style/roundedImageViewRounded" app:strokeWidth="0.0dip" />
+            <TextView android:textSize="10.0sp" android:textColor="@color/light" android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginTop="2.0dip" android:layout_marginRight="10.0dip" android:text="Win Projections to be updated soon" android:layout_centerVertical="true" android:layout_toEndOf="@id/card_loader" android:layout_marginHorizontal="10.0dip" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="vertical" android:id="@id/ll_prediction" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="11.0sp" android:id="@id/txt_home_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentStart="true" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/light" android:id="@id/txt_tie_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:textAllCaps="true" />
+                <TextView android:textSize="11.0sp" android:id="@id/txt_away_per" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <com.livetv.crickets.allmatchs.hd.tv.ConstantData.CustomProgressBar android:id="@id/customProgressBar" android:layout_width="fill_parent" android:layout_height="11.0dip" android:layout_marginTop="1.0dip" android:layout_marginBottom="1.0dip" android:progress="@null" android:progressBackgroundTint="@color/transperent_0" />
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="11.0sp" android:id="@id/txt_home" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentStart="true" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/light" android:id="@id/txt_tie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tie" android:layout_centerInParent="true" android:textAllCaps="true" />
+                <TextView android:textSize="11.0sp" android:id="@id/txt_away" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@id/click" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</RelativeLayout>

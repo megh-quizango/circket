@@ -1,0 +1,33 @@
+package com.google.android.gms.internal.ads;
+
+import android.content.Context;
+import androidx.annotation.VisibleForTesting;
+import com.google.android.gms.ads.internal.util.client.VersionInfoParcel;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzbsz {
+
+    @VisibleForTesting
+    static final com.google.android.gms.ads.internal.util.zzbc zza = new zzbsx();
+
+    @VisibleForTesting
+    static final com.google.android.gms.ads.internal.util.zzbc zzb = new zzbsy();
+    private final zzbsl zzc;
+
+    public zzbsz(Context context, VersionInfoParcel versionInfoParcel, String str, zzfor zzforVar) {
+        this.zzc = new zzbsl(context, versionInfoParcel, str, zza, zzb, zzforVar);
+    }
+
+    public final zzbsp zza(String str, zzbss zzbssVar, zzbsr zzbsrVar) {
+        return new zzbtd(this.zzc, str, zzbssVar, zzbsrVar);
+    }
+
+    public final zzbti zzb() {
+        return new zzbti(this.zzc);
+    }
+
+    public final void zzc() {
+        this.zzc.zzc();
+    }
+}

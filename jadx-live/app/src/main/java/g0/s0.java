@@ -1,0 +1,204 @@
+package g0;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class s0 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final h f2086a;
+    public static final h b;
+    public static final h c;
+    public static final h d;
+    public static final h e;
+    public static final h f;
+    public static final h g;
+    public static final h h;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    public static final h f2087i;
+
+    /* JADX INFO: renamed from: j, reason: collision with root package name */
+    public static final h f2088j;
+    public static final h k;
+    public static final h l;
+    public static final h m;
+    public static final h n;
+    public static final h o;
+    public static final h p;
+
+    /* JADX INFO: renamed from: q, reason: collision with root package name */
+    public static final h f2089q;
+
+    static {
+        f1.b bVarA = h.a();
+        bVarA.f1982a = 3;
+        bVarA.c = "Google Play In-app Billing API version is less than 3";
+        bVarA.a();
+        f1.b bVarA2 = h.a();
+        bVarA2.f1982a = 3;
+        bVarA2.c = "Google Play In-app Billing API version is less than 9";
+        f2086a = bVarA2.a();
+        f1.b bVarA3 = h.a();
+        bVarA3.f1982a = 3;
+        bVarA3.c = "Billing service unavailable on device.";
+        b = bVarA3.a();
+        f1.b bVarA4 = h.a();
+        bVarA4.f1982a = 2;
+        bVarA4.c = "Billing service unavailable on device.";
+        c = bVarA4.a();
+        f1.b bVarA5 = h.a();
+        bVarA5.f1982a = 5;
+        bVarA5.c = "Client is already in the process of connecting to billing service.";
+        d = bVarA5.a();
+        f1.b bVarA6 = h.a();
+        bVarA6.f1982a = 5;
+        bVarA6.c = "The list of SKUs can't be empty.";
+        bVarA6.a();
+        f1.b bVarA7 = h.a();
+        bVarA7.f1982a = 5;
+        bVarA7.c = "SKU type can't be empty.";
+        bVarA7.a();
+        f1.b bVarA8 = h.a();
+        bVarA8.f1982a = 5;
+        bVarA8.c = "Product type can't be empty.";
+        bVarA8.a();
+        f1.b bVarA9 = h.a();
+        bVarA9.f1982a = -2;
+        bVarA9.c = "Client does not support extra params.";
+        e = bVarA9.a();
+        f1.b bVarA10 = h.a();
+        bVarA10.f1982a = 5;
+        bVarA10.c = "Invalid purchase token.";
+        f = bVarA10.a();
+        f1.b bVarA11 = h.a();
+        bVarA11.f1982a = 6;
+        bVarA11.c = "An internal error occurred.";
+        g = bVarA11.a();
+        f1.b bVarA12 = h.a();
+        bVarA12.f1982a = 5;
+        bVarA12.c = "SKU can't be null.";
+        bVarA12.a();
+        f1.b bVarA13 = h.a();
+        bVarA13.f1982a = 0;
+        h = bVarA13.a();
+        f1.b bVarA14 = h.a();
+        bVarA14.f1982a = -1;
+        bVarA14.c = "Service connection is disconnected.";
+        f2087i = bVarA14.a();
+        f1.b bVarA15 = h.a();
+        bVarA15.f1982a = 2;
+        bVarA15.c = "Timeout communicating with service.";
+        f2088j = bVarA15.a();
+        f1.b bVarA16 = h.a();
+        bVarA16.f1982a = -2;
+        bVarA16.c = "Client does not support subscriptions.";
+        k = bVarA16.a();
+        f1.b bVarA17 = h.a();
+        bVarA17.f1982a = -2;
+        bVarA17.c = "Client does not support subscriptions update.";
+        bVarA17.a();
+        f1.b bVarA18 = h.a();
+        bVarA18.f1982a = -2;
+        bVarA18.c = "Client does not support get purchase history.";
+        bVarA18.a();
+        f1.b bVarA19 = h.a();
+        bVarA19.f1982a = -2;
+        bVarA19.c = "Client does not support price change confirmation.";
+        bVarA19.a();
+        f1.b bVarA20 = h.a();
+        bVarA20.f1982a = -2;
+        bVarA20.c = "Play Store version installed does not support cross selling products.";
+        bVarA20.a();
+        f1.b bVarA21 = h.a();
+        bVarA21.f1982a = -2;
+        bVarA21.c = "Client does not support multi-item purchases.";
+        l = bVarA21.a();
+        f1.b bVarA22 = h.a();
+        bVarA22.f1982a = -2;
+        bVarA22.c = "Client does not support offer_id_token.";
+        m = bVarA22.a();
+        f1.b bVarA23 = h.a();
+        bVarA23.f1982a = -2;
+        bVarA23.c = "Client does not support ProductDetails.";
+        n = bVarA23.a();
+        f1.b bVarA24 = h.a();
+        bVarA24.f1982a = -2;
+        bVarA24.c = "Client does not support in-app messages.";
+        bVarA24.a();
+        f1.b bVarA25 = h.a();
+        bVarA25.f1982a = -2;
+        bVarA25.c = "Client does not support user choice billing.";
+        bVarA25.a();
+        f1.b bVarA26 = h.a();
+        bVarA26.f1982a = -2;
+        bVarA26.c = "Play Store version installed does not support external offer.";
+        bVarA26.a();
+        f1.b bVarA27 = h.a();
+        bVarA27.f1982a = -2;
+        bVarA27.c = "Play Store version installed does not support multi-item purchases with season pass in one cart.";
+        bVarA27.a();
+        f1.b bVarA28 = h.a();
+        bVarA28.f1982a = -2;
+        bVarA28.c = "Play Store version installed does not support querying AutoPay plan purchase.";
+        bVarA28.a();
+        f1.b bVarA29 = h.a();
+        bVarA29.f1982a = -2;
+        bVarA29.c = "Play Store version installed does not support including suspended subscriptions.";
+        bVarA29.a();
+        f1.b bVarA30 = h.a();
+        bVarA30.f1982a = 5;
+        bVarA30.c = "Unknown feature";
+        bVarA30.a();
+        f1.b bVarA31 = h.a();
+        bVarA31.f1982a = -2;
+        bVarA31.c = "Play Store version installed does not support get billing config.";
+        bVarA31.a();
+        f1.b bVarA32 = h.a();
+        bVarA32.f1982a = -2;
+        bVarA32.c = "Query product details with serialized docid is not supported.";
+        bVarA32.a();
+        f1.b bVarA33 = h.a();
+        bVarA33.f1982a = -2;
+        bVarA33.c = "Play Store version installed does not support launching external offer flow.";
+        bVarA33.a();
+        f1.b bVarA34 = h.a();
+        bVarA34.f1982a = 4;
+        bVarA34.c = "Item is unavailable for purchase.";
+        o = bVarA34.a();
+        f1.b bVarA35 = h.a();
+        bVarA35.f1982a = -2;
+        bVarA35.c = "Query product details with developer specified account is not supported.";
+        bVarA35.a();
+        f1.b bVarA36 = h.a();
+        bVarA36.f1982a = -2;
+        bVarA36.c = "Play Store version installed does not support alternative billing only.";
+        bVarA36.a();
+        f1.b bVarA37 = h.a();
+        bVarA37.f1982a = 5;
+        bVarA37.c = "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.";
+        p = bVarA37.a();
+        f1.b bVarA38 = h.a();
+        bVarA38.f1982a = 6;
+        bVarA38.c = "An error occurred while retrieving billing override.";
+        f2089q = bVarA38.a();
+        f1.b bVarA39 = h.a();
+        bVarA39.f1982a = -2;
+        bVarA39.c = "Play Store version installed does not support the provided billing program.";
+        bVarA39.a();
+        f1.b bVarA40 = h.a();
+        bVarA40.f1982a = -2;
+        bVarA40.c = "Play Store version installed does not support launching external links.";
+        bVarA40.a();
+        f1.b bVarA41 = h.a();
+        bVarA41.f1982a = 5;
+        bVarA41.c = "A DeveloperProvidedBillingListener must be provided when initializing the BillingClient in order to use multiple payment options for this billing program.";
+        bVarA41.a();
+    }
+
+    public static h a(int i10, String str) {
+        f1.b bVarA = h.a();
+        bVarA.f1982a = i10;
+        bVarA.c = str;
+        return bVarA.a();
+    }
+}

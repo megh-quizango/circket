@@ -1,0 +1,80 @@
+package com.facebook.ads;
+
+import android.content.Context;
+import androidx.annotation.Keep;
+import com.facebook.ads.internal.dynamicloading.DynamicLoaderFactory;
+import com.facebook.ads.internal.util.common.Preconditions;
+import com.facebook.infer.annotation.Nullsafe;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+@Keep
+@Nullsafe(Nullsafe.Mode.LOCAL)
+public final class AudienceNetworkAds {
+    public static final String TAG = "FBAudienceNetwork";
+
+    /* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+    @Keep
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface AdFormat {
+        public static final int BANNER = 1;
+        public static final int INTERSTITIAL = 2;
+        public static final int NATIVE = 4;
+        public static final int NATIVE_BANNER = 5;
+        public static final int REWARDED_VIDEO = 6;
+        public static final int UNKNOWN = 0;
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+    @Keep
+    public interface InitListener {
+        void onInitialized(InitResult initResult);
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+    @Keep
+    public interface InitResult {
+        String getMessage();
+
+        boolean isSuccess();
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+    @Keep
+    public interface InitSettingsBuilder {
+        void initialize();
+
+        InitSettingsBuilder withInitListener(InitListener initListener);
+
+        InitSettingsBuilder withMediationService(String str);
+
+        InitSettingsBuilder withPlacementIds(List<String> list);
+    }
+
+    private AudienceNetworkAds() {
+    }
+
+    public static InitSettingsBuilder buildInitSettings(Context context) {
+        Preconditions.checkNotNull(context, "Context can not be null.");
+        return new com.facebook.ads.internal.api.InitSettingsBuilder(context);
+    }
+
+    public static int getAdFormatForPlacement(Context context, String str) {
+        return DynamicLoaderFactory.makeLoader(context).createAudienceNetworkAdsApi().getAdFormatForPlacement(str);
+    }
+
+    public static void initialize(Context context) {
+        Preconditions.checkNotNull(context, "Context can not be null.");
+        DynamicLoaderFactory.initialize(context, null, null, false);
+    }
+
+    public static boolean isInitialized(Context context) {
+        if (DynamicLoaderFactory.getDynamicLoader() == null) {
+            return false;
+        }
+        return DynamicLoaderFactory.makeLoader(context).createAudienceNetworkAdsApi().isInitialized();
+    }
+}

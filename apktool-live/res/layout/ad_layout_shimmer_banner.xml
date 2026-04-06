@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.shimmer.ShimmerFrameLayout android:id="@id/frameShimmer" android:layout_width="fill_parent" android:layout_height="wrap_content" app:shimmer_duration="1000" app:shimmer_highlight_color="@color/black" app:shimmer_shape="linear">
+        <androidx.cardview.widget.CardView android:id="@id/ll_space_card" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cardCornerRadius="5.0dip" app:cardUseCompatPadding="true">
+            <LinearLayout android:orientation="vertical" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="5.0dip">
+                <RelativeLayout android:background="@color/white" android:layout_width="fill_parent" android:layout_height="56.0dip">
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <ImageView android:background="@color/ad_shimmer_placeholder" android:padding="5.0dip" android:layout_width="50.0dip" android:layout_height="50.0dip" android:scaleType="centerCrop" />
+                        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_weight="1.0">
+                            <TextView android:textSize="15.0sp" android:textColor="@android:color/black" android:ellipsize="end" android:background="@color/ad_shimmer_placeholder" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:lines="1" />
+                            <TextView android:textSize="14.0sp" android:textColor="@android:color/darker_gray" android:ellipsize="end" android:background="@color/ad_shimmer_placeholder" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="5.0dip" android:lines="1" />
+                        </LinearLayout>
+                        <RelativeLayout android:id="@id/rlEffectBtn" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <Button android:textSize="12.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:backgroundTint="@color/ad_shimmer_placeholder" />
+                        </RelativeLayout>
+                        <RelativeLayout android:id="@id/rlEffectBtn1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <Button android:textSize="12.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:backgroundTint="@color/ad_shimmer_placeholder" />
+                        </RelativeLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </com.facebook.shimmer.ShimmerFrameLayout>
+</FrameLayout>

@@ -1,0 +1,21 @@
+package com.google.android.gms.internal.ads;
+
+import androidx.annotation.Nullable;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzwg {
+    public final int zza;
+
+    @Nullable
+    public final zzv zzb;
+    public final long zzc;
+    public final long zzd;
+
+    public zzwg(int i10, int i11, @Nullable zzv zzvVar, int i12, @Nullable Object obj, long j10, long j11) {
+        this.zza = i11;
+        this.zzb = zzvVar;
+        this.zzc = j10;
+        this.zzd = j11;
+    }
+}

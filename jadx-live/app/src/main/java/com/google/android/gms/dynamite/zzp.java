@@ -1,0 +1,79 @@
+package com.google.android.gms.dynamite;
+
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.ads.internal.client.a;
+import com.google.android.gms.dynamic.IObjectWrapper;
+
+/* JADX INFO: compiled from: r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzp extends com.google.android.gms.internal.common.zza implements IInterface {
+    public zzp(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader");
+    }
+
+    public final IObjectWrapper zze(IObjectWrapper iObjectWrapper, String str, int i10) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(i10);
+        return a.f(zzB(2, parcelZza));
+    }
+
+    public final int zzf(IObjectWrapper iObjectWrapper, String str, boolean z10) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(z10 ? 1 : 0);
+        Parcel parcelZzB = zzB(3, parcelZza);
+        int i10 = parcelZzB.readInt();
+        parcelZzB.recycle();
+        return i10;
+    }
+
+    public final IObjectWrapper zzg(IObjectWrapper iObjectWrapper, String str, int i10) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(i10);
+        return a.f(zzB(4, parcelZza));
+    }
+
+    public final int zzh(IObjectWrapper iObjectWrapper, String str, boolean z10) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(z10 ? 1 : 0);
+        Parcel parcelZzB = zzB(5, parcelZza);
+        int i10 = parcelZzB.readInt();
+        parcelZzB.recycle();
+        return i10;
+    }
+
+    public final int zzi() throws RemoteException {
+        Parcel parcelZzB = zzB(6, zza());
+        int i10 = parcelZzB.readInt();
+        parcelZzB.recycle();
+        return i10;
+    }
+
+    public final IObjectWrapper zzj(IObjectWrapper iObjectWrapper, String str, boolean z10, long j10) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(z10 ? 1 : 0);
+        parcelZza.writeLong(j10);
+        return a.f(zzB(7, parcelZza));
+    }
+
+    public final IObjectWrapper zzk(IObjectWrapper iObjectWrapper, String str, int i10, IObjectWrapper iObjectWrapper2) throws RemoteException {
+        Parcel parcelZza = zza();
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeInt(i10);
+        com.google.android.gms.internal.common.zzc.zze(parcelZza, iObjectWrapper2);
+        return a.f(zzB(8, parcelZza));
+    }
+}

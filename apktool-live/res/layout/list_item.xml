@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/_3sdp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivBg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_10sdp" android:layout_marginRight="@dimen/_10sdp" android:src="@drawable/ic_bg_unselect" android:adjustViewBounds="true" android:layout_centerInParent="true" android:layout_marginHorizontal="@dimen/_10sdp" />
+    <LinearLayout android:gravity="start|center" android:orientation="horizontal" android:paddingLeft="@dimen/_10sdp" android:paddingTop="@dimen/_10sdp" android:paddingRight="@dimen/_10sdp" android:paddingBottom="@dimen/_10sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignTop="@id/ivBg" android:layout_alignBottom="@id/ivBg" android:layout_alignStart="@id/ivBg" android:layout_alignEnd="@id/ivBg" android:paddingHorizontal="@dimen/_10sdp" android:paddingVertical="@dimen/_10sdp">
+        <de.hdodenhof.circleimageview.CircleImageView android:id="@id/ivCountry" android:layout_width="@dimen/_35sdp" android:layout_height="@dimen/_35sdp" android:src="@drawable/ic_ic_usa" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvCountryName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="English" android:fontFamily="@font/ad_medium" android:layout_marginStart="@dimen/_15sdp" />
+    </LinearLayout>
+</RelativeLayout>

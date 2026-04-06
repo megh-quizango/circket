@@ -1,0 +1,65 @@
+.class public interface abstract Lcom/google/android/gms/ads/mediation/MediationInterstitialListener;
+.super Ljava/lang/Object;
+.source "r8-map-id-1cdea2d7cdaf432cd336c8aa041c3f2a307c99eeb401a626c83d7a1f50d8d04a"
+
+
+# annotations
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
+
+# virtual methods
+.method public abstract onAdClicked(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract onAdClosed(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract onAdFailedToLoad(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;I)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end method
+
+.method public abstract onAdFailedToLoad(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;Lcom/google/android/gms/ads/AdError;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Lcom/google/android/gms/ads/AdError;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract onAdLeftApplication(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract onAdLoaded(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract onAdOpened(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;)V
+    .param p1    # Lcom/google/android/gms/ads/mediation/MediationInterstitialAdapter;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+.end method

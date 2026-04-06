@@ -1,0 +1,19 @@
+package com.instagram.common.viewpoint.core;
+
+import android.content.Intent;
+import java.util.ArrayList;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: loaded from: assets.dex */
+public final class P0 {
+    public final Intent A00;
+    public final ArrayList<P1> A01;
+
+    public P0(Intent intent, ArrayList<P1> arrayList) {
+        this.A00 = intent;
+        this.A01 = arrayList;
+    }
+}

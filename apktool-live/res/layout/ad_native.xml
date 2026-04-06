@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/ad_main" android:paddingTop="@dimen/_3sdp" android:paddingBottom="@dimen/_3sdp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_3sdp" android:layout_marginRight="@dimen/_3sdp" android:layout_marginHorizontal="@dimen/_3sdp" android:paddingVertical="@dimen/_3sdp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/native_space_img" android:layout_width="wrap_content" android:layout_height="wrap_content" android:adjustViewBounds="true" />
+    <com.facebook.ads.NativeAdLayout android:layout_gravity="center" android:id="@id/native_container" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+</FrameLayout>

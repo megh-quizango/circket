@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_main_layout"
+    android:tag="layout/ipl_app_bar_cric_start_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <include
+        android:id="@+id/contain_cric_start"
+        layout="@layout/ipl_content_cric_start"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

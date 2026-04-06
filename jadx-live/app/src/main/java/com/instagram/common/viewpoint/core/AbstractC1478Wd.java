@@ -1,0 +1,18 @@
+package com.instagram.common.viewpoint.core;
+
+import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets.dex
+  assets/audience_network/classes2.dex
+ */
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.Wd, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: assets.dex */
+public abstract class AbstractC1478Wd extends View {
+    public static final AtomicBoolean A00 = new AtomicBoolean();
+
+    public static void A00(boolean z10) {
+        A00.set(z10);
+    }
+}
