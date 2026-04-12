@@ -1,22 +1,36 @@
 package com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity
 
+import android.util.Log
 import android.os.Handler
 import android.os.Looper
 import com.personal.sdk.AdConstValue
 import com.personal.sdk.Ad_SharedPref
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 private const val CRICKET_GRAPHQL_URL = "https://apiv2.cricket.com/cricket"
 private const val DEFAULT_FANTASY_BASE_URL = "http://cricket11.in.net/cricket/"
 private const val DEFAULT_SCHEDULE_PAGE = 1
+private const val REFERENCE_API_TAG = "ReferenceApi"
+private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
+private val referenceApiClient: OkHttpClient by lazy {
+    OkHttpClient.Builder()
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(20, TimeUnit.SECONDS)
+        .writeTimeout(20, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(true)
+        .build()
+}
 
 private val scheduleCallbacks = mutableMapOf<MatchMode, MutableList<(Result<List<MatchCard>>) -> Unit>>()
 private val scheduleLoadingModes = mutableSetOf<MatchMode>()
@@ -57,6 +71,7 @@ internal object ReferenceFantasyStore {
 
         Thread {
             val result = runCatching { fetchFantasyCards() }
+            result.onFailure { Log.e(REFERENCE_API_TAG, "Fantasy fetch failed", it) }
             result.onSuccess { cards -> cachedCards = cards }
             val pending = synchronized(this) {
                 loading = false
@@ -69,7 +84,10 @@ internal object ReferenceFantasyStore {
     private fun fetchFantasyCards(): List<ReferenceFantasyCard> {
         val baseUrl = Ad_SharedPref.getString(AdConstValue.App_Fantasy_Base_Url, DEFAULT_FANTASY_BASE_URL)
         val url = if (baseUrl.endsWith("/")) "${baseUrl}getdata" else "$baseUrl/getdata"
-        val root = JSONObject(httpGet(url))
+        Log.d(REFERENCE_API_TAG, "Fantasy request url=$url")
+        val response = httpGet(url)
+        logPayload("Fantasy response", response)
+        val root = JSONObject(response)
         val resultArray = root.optJSONArray("ResultData")
             ?: root.optJSONObject("data")?.optJSONArray("ResultData")
             ?: JSONArray()
@@ -79,6 +97,10 @@ internal object ReferenceFantasyStore {
                 val item = resultArray.optJSONObject(index) ?: continue
                 val title = buildFantasyTitle(item, index)
                 val bannerUrl = item.optString("prediction_img")
+                    .split(',')
+                    .map { it.trim() }
+                    .firstOrNull { it.isNotBlank() }
+                    .orEmpty()
                 add(
                     ReferenceFantasyCard(
                         id = item.optString("a_id").ifBlank { item.optString("match_id").ifBlank { "fantasy_$index" } },
@@ -87,7 +109,7 @@ internal object ReferenceFantasyStore {
                     ),
                 )
             }
-        }
+        }.also { Log.d(REFERENCE_API_TAG, "Fantasy parsed cards=${it.size}") }
     }
 
     private fun buildFantasyTitle(item: JSONObject, index: Int): String {
@@ -140,10 +162,17 @@ internal object ReferenceCricketApiStore {
                     MatchMode.COMPLETE -> fetchScheduleMatches(status = "completed")
                 }
             }
+            result.onFailure { Log.e(REFERENCE_API_TAG, "Schedule fetch failed for mode=$mode", it) }
             result.onSuccess { matches ->
                 synchronized(scheduleCache) { scheduleCache[mode] = matches }
                 synchronized(cachedMatchesById) {
                     matches.forEach { cachedMatchesById[it.id] = it }
+                }
+                matches.forEachIndexed { index, match ->
+                    Log.d(
+                        REFERENCE_API_TAG,
+                        "Parsed mode=$mode match[$index] id=${match.id} title=${match.title} series=${match.series} status=${match.status} home=${match.home.name}:${match.home.score} away=${match.away.name}:${match.away.score}",
+                    )
                 }
             }
             val pending = synchronized(scheduleCallbacks) {
@@ -162,8 +191,9 @@ internal object ReferenceCricketApiStore {
 
     private fun fetchUpcomingMatches(): List<MatchCard> {
         val international = executeNewScheduleQuery("international", "upcoming", DEFAULT_SCHEDULE_PAGE)
+        if (international.isNotEmpty()) return international.distinctBy { it.id }
         val domestic = executeNewScheduleQuery("domestic", "upcoming", DEFAULT_SCHEDULE_PAGE)
-        return (international + domestic).distinctBy { it.id }
+        return domestic.distinctBy { it.id }
     }
 
     private fun executeScheduleQuery(type: String, status: String): List<MatchCard> {
@@ -179,14 +209,18 @@ internal object ReferenceCricketApiStore {
                 },
             )
         }
-        val root = JSONObject(httpPostJson(CRICKET_GRAPHQL_URL, body.toString()))
+        Log.d(REFERENCE_API_TAG, "Schedule request type=$type status=$status page=$DEFAULT_SCHEDULE_PAGE")
+        logPayload("Schedule request body", body.toString())
+        val response = httpPostJson(CRICKET_GRAPHQL_URL, body.toString())
+        logPayload("Schedule response type=$type status=$status", response)
+        val root = JSONObject(response)
         val schedule = root.optJSONObject("data")?.optJSONArray("schedule") ?: JSONArray()
         return buildList {
             for (index in 0 until schedule.length()) {
                 val item = schedule.optJSONObject(index) ?: continue
                 add(item.toMatchCard(mode = status.toMode(), fallbackType = type))
             }
-        }
+        }.also { Log.d(REFERENCE_API_TAG, "Schedule parsed type=$type status=$status matches=${it.size}") }
     }
 
     private fun executeNewScheduleQuery(type: String, status: String, page: Int): List<MatchCard> {
@@ -202,7 +236,11 @@ internal object ReferenceCricketApiStore {
                 },
             )
         }
-        val root = JSONObject(httpPostJson(CRICKET_GRAPHQL_URL, body.toString()))
+        Log.d(REFERENCE_API_TAG, "NewSchedule request type=$type status=$status page=$page")
+        logPayload("NewSchedule request body", body.toString())
+        val response = httpPostJson(CRICKET_GRAPHQL_URL, body.toString())
+        logPayload("NewSchedule response type=$type status=$status", response)
+        val root = JSONObject(response)
         val groups = root.optJSONObject("data")?.optJSONArray("newSchedule") ?: JSONArray()
         return buildList {
             for (groupIndex in 0 until groups.length()) {
@@ -214,7 +252,7 @@ internal object ReferenceCricketApiStore {
                     add(item.toMatchCard(mode = mode, fallbackType = type))
                 }
             }
-        }
+        }.also { Log.d(REFERENCE_API_TAG, "NewSchedule parsed type=$type status=$status matches=${it.size}") }
     }
 }
 
@@ -339,41 +377,31 @@ private fun modeFromStatus(status: String): MatchMode = when (status.lowercase(L
 private fun String.toMode(): MatchMode = modeFromStatus(this)
 
 private fun httpGet(url: String): String {
-    val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-        requestMethod = "GET"
-        connectTimeout = 20_000
-        readTimeout = 20_000
-        setRequestProperty("Accept", "application/json")
-    }
-    return try {
-        val code = connection.responseCode
-        val stream = if (code in 200..299) connection.inputStream else connection.errorStream
-        val body = stream?.use(::readText).orEmpty()
-        if (code !in 200..299) error("GET $url failed with HTTP $code: $body")
-        body
-    } finally {
-        connection.disconnect()
+    val request = Request.Builder()
+        .url(url)
+        .get()
+        .header("Accept", "application/json")
+        .build()
+    referenceApiClient.newCall(request).execute().use { response ->
+        val body = response.body?.string().orEmpty()
+        Log.d(REFERENCE_API_TAG, "GET $url -> HTTP ${response.code}")
+        if (!response.isSuccessful) error("GET $url failed with HTTP ${response.code}: $body")
+        return body
     }
 }
 
 private fun httpPostJson(url: String, body: String): String {
-    val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-        requestMethod = "POST"
-        connectTimeout = 20_000
-        readTimeout = 20_000
-        doOutput = true
-        setRequestProperty("Accept", "application/json")
-        setRequestProperty("Content-Type", "application/json")
-    }
-    return try {
-        connection.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-        val code = connection.responseCode
-        val stream = if (code in 200..299) connection.inputStream else connection.errorStream
-        val response = stream?.use(::readText).orEmpty()
-        if (code !in 200..299) error("POST $url failed with HTTP $code: $response")
-        response
-    } finally {
-        connection.disconnect()
+    val request = Request.Builder()
+        .url(url)
+        .post(body.toRequestBody(JSON_MEDIA_TYPE))
+        .header("Accept", "application/json")
+        .header("Content-Type", "application/json")
+        .build()
+    referenceApiClient.newCall(request).execute().use { response ->
+        val responseBody = response.body?.string().orEmpty()
+        Log.d(REFERENCE_API_TAG, "POST $url -> HTTP ${response.code}")
+        if (!response.isSuccessful) error("POST $url failed with HTTP ${response.code}: $responseBody")
+        return responseBody
     }
 }
 
@@ -387,6 +415,23 @@ private fun readText(stream: java.io.InputStream): String =
             }
         }
     }
+
+private fun logPayload(label: String, payload: String) {
+    if (payload.isBlank()) {
+        Log.d(REFERENCE_API_TAG, "$label: <empty>")
+        return
+    }
+    val normalized = payload.trim()
+    val chunkSize = 3000
+    var index = 0
+    var chunkNumber = 1
+    while (index < normalized.length) {
+        val end = minOf(index + chunkSize, normalized.length)
+        Log.d(REFERENCE_API_TAG, "$label [$chunkNumber]: ${normalized.substring(index, end)}")
+        index = end
+        chunkNumber += 1
+    }
+}
 
 private val SCHEDULE_QUERY = """
     query schedule(${"$"}type: String, ${"$"}status: String, ${"$"}page: Int) {

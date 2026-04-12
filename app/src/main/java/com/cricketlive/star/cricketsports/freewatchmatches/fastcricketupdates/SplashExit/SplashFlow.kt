@@ -1,7 +1,6 @@
 package com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.SplashExit
 
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -50,8 +49,6 @@ class Ad_SplashActivity : BaseSplashActivity() {
         }
 
         when {
-            Ad_SharedPref.getString(AdConstValue.App_Screen, "0").contains("1") &&
-                !AppSharedPref.getBoolean(AdConstValue.isCheckPrivacy, false) -> openScreen<Privacy_Policy_Activity>()
             Ad_SharedPref.getString(AdConstValue.App_Screen, "0").contains("2") -> openScreen<SwipeScreenActivity>()
             shouldShowOnboardingFlow() -> openScreen<Extra_Country>()
             else -> openScreen<OneStartActivity>()
@@ -60,18 +57,6 @@ class Ad_SplashActivity : BaseSplashActivity() {
 
     private inline fun <reified T> openScreen(finishCurrent: Boolean = false) {
         launchWithManualCustomTab(this, Intent(this, T::class.java), finishCurrent)
-    }
-
-    private fun currentVersionCode(): Int = try {
-        packageManager.getPackageInfo(packageName, 0).versionCode
-    } catch (_: PackageManager.NameNotFoundException) {
-        0
-    }
-
-    private fun currentVersionName(): String = try {
-        packageManager.getPackageInfo(packageName, 0).versionName
-    } catch (_: PackageManager.NameNotFoundException) {
-        ""
     }
 
     override fun onBackPressed() = Unit
@@ -88,8 +73,8 @@ class Ad_SplashActivity : BaseSplashActivity() {
         AppSharedPref.init(this)
         ADSinit(
             this,
-            currentVersionCode().toString(),
-            currentVersionName(),
+            "0",
+            "",
             packageName,
             getString(R.string.firebase_remote_appId),
         ) {

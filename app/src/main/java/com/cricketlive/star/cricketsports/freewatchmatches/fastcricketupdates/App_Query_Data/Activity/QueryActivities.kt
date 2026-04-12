@@ -18,7 +18,7 @@ class HomeCricActivity : BaseLayoutActivity(R.layout.ipl_activity_cric_start) {
         val titles = listOf("Recent", "Live", "Upcoming")
         val viewPager = findViewById<ViewPager>(R.id.viewPager)
         val tabLayout = findViewById<TabLayout>(R.id.tabs_home)
-        findViewById<ImageView>(R.id.ivBack)?.setOnClickListener { finish() }
+        findViewById<ImageView>(R.id.ivBack)?.setOnClickListener { handleBackNavigation() }
         findViewById<TextView>(R.id.titlename)?.text = getString(R.string.app_name)
 
         viewPager.adapter = object : PagerAdapter() {
@@ -53,7 +53,7 @@ class MatchSummaryActivity : BaseLayoutActivity(R.layout.ipl_activity_match_summ
 class SquadsActivity : BaseLayoutActivity(R.layout.ipl_activity_squads) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        findViewById<ImageView>(R.id.img_back)?.setOnClickListener { finish() }
+        findViewById<ImageView>(R.id.img_back)?.setOnClickListener { handleBackNavigation() }
         findViewById<TextView>(R.id.txt_title)?.apply {
             text = "Squads"
             isSelected = true
@@ -105,7 +105,7 @@ class SquadsActivity : BaseLayoutActivity(R.layout.ipl_activity_squads) {
 class StandingsActivity : BaseLayoutActivity(R.layout.ipl_activity_standings) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        findViewById<ImageView>(R.id.img_back)?.setOnClickListener { finish() }
+        findViewById<ImageView>(R.id.img_back)?.setOnClickListener { handleBackNavigation() }
         findViewById<TextView>(R.id.txt_title)?.apply {
             text = "Standings"
             isSelected = true

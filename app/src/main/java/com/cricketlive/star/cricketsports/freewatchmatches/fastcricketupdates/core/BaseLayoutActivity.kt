@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.annotation.LayoutRes
 import androidx.activity.OnBackPressedCallback
@@ -25,37 +27,85 @@ private data class PendingManualTransition(
     val finishCurrent: Boolean,
     val transitionUrls: List<String>,
     val currentUrlIndex: Int = 0,
+    val maxUrls: Int? = null,
+    val startOnNextResume: Boolean = false,
+    val armed: Boolean = true,
+    val resumed: Boolean = false,
     val onComplete: (() -> Unit)? = null,
 )
 
 private object ManualCustomTabNavigator {
     private var pendingTransition: PendingManualTransition? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private const val INITIAL_LOAD_TIMEOUT_MS = 2000L
 
-    fun launch(activity: Activity, nextIntent: Intent, finishCurrent: Boolean) {
+    fun launch(activity: Activity, nextIntent: Intent, finishCurrent: Boolean, maxUrls: Int? = null) {
         pendingTransition = PendingManualTransition(
             sourceToken = System.identityHashCode(activity),
             nextIntent = nextIntent,
             finishCurrent = finishCurrent,
-            transitionUrls = ReferenceCustomTabDbConfig.getManualTransitionUrls(activity),
+            transitionUrls = emptyList(),
+            maxUrls = maxUrls,
         )
-        openCurrentUrl(activity)
+        loadUrlsThenOpen(activity)
     }
 
-    fun launchSequence(activity: Activity, onComplete: (() -> Unit)? = null) {
+    fun launchSequence(activity: Activity, maxUrls: Int? = null, onComplete: (() -> Unit)? = null) {
         pendingTransition = PendingManualTransition(
             sourceToken = System.identityHashCode(activity),
             nextIntent = Intent(),
             finishCurrent = false,
-            transitionUrls = ReferenceCustomTabDbConfig.getManualTransitionUrls(activity),
+            transitionUrls = emptyList(),
+            maxUrls = maxUrls,
             onComplete = onComplete,
         )
-        openCurrentUrl(activity)
+        loadUrlsThenOpen(activity)
+    }
+
+    fun scheduleSequenceOnNextResume(activity: Activity, maxUrls: Int? = null, onComplete: (() -> Unit)? = null) {
+        pendingTransition = PendingManualTransition(
+            sourceToken = System.identityHashCode(activity),
+            nextIntent = Intent(),
+            finishCurrent = false,
+            transitionUrls = emptyList(),
+            // Use -1 so the first consume() after resume opens index 0 (after +1).
+            currentUrlIndex = -1,
+            maxUrls = maxUrls,
+            startOnNextResume = true,
+            armed = false,
+            resumed = false,
+            onComplete = onComplete,
+        )
+
+        // Preload URLs in the background; starting is still gated by `armed` and `startOnNextResume`.
+        ReferenceCustomTabDbConfig.initialize(activity, forceRefresh = true) { success ->
+            if (!success) {
+                pendingTransition = null
+                return@initialize
+            }
+            val transition = pendingTransition ?: return@initialize
+            if (transition.sourceToken != System.identityHashCode(activity)) return@initialize
+            if (!transition.startOnNextResume) return@initialize
+            val urls = ReferenceCustomTabDbConfig.resolveManualTransitionUrlsFromPrefs(
+                activity,
+                maxCount = transition.maxUrls,
+            )
+            pendingTransition = transition.copy(transitionUrls = urls)
+            // If resume already happened before RTDB finished loading, start now.
+            if (transition.armed && transition.resumed && urls.isNotEmpty()) {
+                consume(activity)
+            }
+        }
     }
 
     fun consume(activity: Activity) {
         val transition = pendingTransition ?: return
         if (transition.sourceToken != System.identityHashCode(activity)) return
+        if (transition.startOnNextResume && !transition.armed) return
+        if (transition.startOnNextResume && !transition.resumed) return
         if (transition.transitionUrls.isEmpty()) {
+            // If we're waiting for RTDB to load the first set of URLs, don't clear the transition yet.
+            if (transition.startOnNextResume && transition.currentUrlIndex == -1) return
             completeTransition(activity, transition)
             return
         }
@@ -66,6 +116,20 @@ private object ManualCustomTabNavigator {
         }
 
         completeTransition(activity, transition)
+    }
+
+    fun armNextResume(activity: Activity) {
+        val transition = pendingTransition ?: return
+        if (transition.sourceToken != System.identityHashCode(activity)) return
+        if (!transition.startOnNextResume || transition.armed) return
+        pendingTransition = transition.copy(armed = true)
+    }
+
+    fun markResumed(activity: Activity) {
+        val transition = pendingTransition ?: return
+        if (transition.sourceToken != System.identityHashCode(activity)) return
+        if (!transition.startOnNextResume || transition.resumed) return
+        pendingTransition = transition.copy(resumed = true)
     }
 
     private fun openCurrentUrl(activity: Activity) {
@@ -106,6 +170,34 @@ private object ManualCustomTabNavigator {
         transition.onComplete?.invoke()
         if (transition.finishCurrent) activity.finish()
     }
+
+    private fun loadUrlsThenOpen(activity: Activity) {
+        val token = System.identityHashCode(activity)
+        ReferenceCustomTabDbConfig.initialize(activity) {
+            val transition = pendingTransition ?: return@initialize
+            if (transition.sourceToken != token) return@initialize
+            if (transition.transitionUrls.isNotEmpty()) return@initialize
+            pendingTransition = transition.copy(
+                transitionUrls = ReferenceCustomTabDbConfig.resolveManualTransitionUrlsFromPrefs(
+                    activity,
+                    maxCount = transition.maxUrls,
+                ),
+            )
+            openCurrentUrl(activity)
+        }
+
+        mainHandler.postDelayed(
+            {
+                val transition = pendingTransition ?: return@postDelayed
+                if (transition.sourceToken != token) return@postDelayed
+                if (transition.transitionUrls.isEmpty()) {
+                    // Don't block app navigation forever on first install/network delays.
+                    openCurrentUrl(activity)
+                }
+            },
+            INITIAL_LOAD_TIMEOUT_MS,
+        )
+    }
 }
 
 private fun Context.resolveCustomTabsPackage(): String? {
@@ -129,7 +221,15 @@ internal fun launchWithManualCustomTab(activity: Activity, nextIntent: Intent, f
 }
 
 internal fun launchManualCustomTabSequence(activity: Activity, onComplete: (() -> Unit)? = null) {
-    ManualCustomTabNavigator.launchSequence(activity, onComplete)
+    ManualCustomTabNavigator.launchSequence(activity, onComplete = onComplete)
+}
+
+internal fun launchManualCustomTabOnce(activity: Activity, onComplete: (() -> Unit)? = null) {
+    ManualCustomTabNavigator.launchSequence(activity, maxUrls = 1, onComplete = onComplete)
+}
+
+internal fun scheduleManualCustomTabSequenceOnNextResume(activity: Activity, onComplete: (() -> Unit)? = null) {
+    ManualCustomTabNavigator.scheduleSequenceOnNextResume(activity, onComplete = onComplete)
 }
 
 internal fun consumeManualCustomTabNavigation(activity: Activity) {
@@ -159,13 +259,19 @@ abstract class BaseLayoutActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(layoutResId)
-        bindReferenceAdContainers()
+        window.decorView.post { bindReferenceAdContainers() }
         onBackPressedDispatcher.addCallback(this, backPressedCallback)
     }
 
     override fun onResume() {
         super.onResume()
+        ManualCustomTabNavigator.markResumed(this)
         consumeManualCustomTabNavigation(this)
+    }
+
+    override fun onPause() {
+        ManualCustomTabNavigator.armNextResume(this)
+        super.onPause()
     }
 
     protected inline fun <reified T> openScreen(finishCurrent: Boolean = false) {

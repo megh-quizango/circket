@@ -28,6 +28,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.cardview.widget.CardView
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.R
+import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.core.consumeManualCustomTabNavigation
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.core.launchManualCustomTabSequence
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.web.ReferenceWebChromeClient
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.web.prepareReferenceWebView
@@ -482,11 +483,15 @@ class CustomIntViewActivity : AppCompatActivity() {
         val close = findViewById<LinearLayout>(R.id.ImgClose)
         image.loadRemoteImage(model?.interstitial_image)
         background.setOnClickListener {
-            model?.c_url?.takeIf { it.isNotBlank() }?.let { url ->
-                launchUrl(url)
-            } ?: closeAd(this)
+            // Banner click should not trigger any custom chrome tab.
+            closeAd(this)
         }
         close.setOnClickListener { closeAd(this) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        consumeManualCustomTabNavigation(this)
     }
 
     private fun launchUrl(url: String) {
@@ -562,6 +567,11 @@ class CustomAppOpenViewActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.appOpenImg).setOnClickListener(bannerClickListener)
         findViewById<View>(R.id.appOpenBannerContainer).setOnClickListener(bannerClickListener)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        consumeManualCustomTabNavigation(this)
     }
 
     private fun closeAd() {

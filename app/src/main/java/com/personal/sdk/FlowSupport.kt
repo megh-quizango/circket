@@ -19,6 +19,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RatingBar
 import android.widget.TextView
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.cardview.widget.CardView
 import android.animation.Animator
 import android.animation.AnimatorSet
@@ -28,6 +29,7 @@ import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.R
 import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.core.launchManualCustomTabSequence
+import com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.core.scheduleManualCustomTabSequenceOnNextResume
 import com.personal.sdk.BrowserCustomTab.CustomIntViewActivity
 import com.personal.sdk.BrowserCustomTab.CustomViewModel
 import com.personal.sdk.BrowserCustomTab.CustomTabActivity
@@ -334,7 +336,27 @@ object FlowManage {
     fun showPrivacyPolicyLink(context: Context) {
         val url = Ad_SharedPref.getString(AdConstValue.PrivacyPolicy_URL, "")
         if (url.isBlank()) return
-        openChromeCustomTabUrl(context, url)
+        val activity = context as? Activity
+        if (activity == null) {
+            openChromeCustomTabUrl(context, url)
+            return
+        }
+
+        // After user closes the privacy policy, show the manual custom tab URLs (loaded from RTDB).
+        scheduleManualCustomTabSequenceOnNextResume(activity)
+
+        // Open privacy policy without using `CustomTabActivity` to avoid chaining into Qureca/Thop redirects.
+        val customTabsIntent = CustomTabsIntent.Builder()
+            .setShowTitle(true)
+            .setUrlBarHidingEnabled(true)
+            .build()
+        runCatching {
+            MyFileApp.suppressNextResumeAppOpen()
+            customTabsIntent.launchUrl(activity, Uri.parse(url))
+        }.recoverCatching {
+            MyFileApp.suppressNextResumeAppOpen()
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
     }
 
     fun isShowingInterstitialAdDialog(activity: Activity) {
@@ -377,12 +399,12 @@ object FlowManage {
         if (shouldShowCustomInterstitial) {
             MyFileApp.isInterstitialAdsShowing = true
             MyFileApp.visibleCustomView = true
-            val target = if (Ad_SharedPref.getInteger(AdConstValue.Qureca_WebView_Redirect, 0) == 1) {
-                WebViewCustomAdActivity::class.java
-            } else {
-                CustomTabActivity::class.java
-            }
-            activity.startActivity(Intent(activity, target).putExtra("browseUrl", model!!.c_url))
+            // Show the legacy custom-interstitial surface (images + optional click-through URL).
+            // When URLs are blank (legacy DB now provides only images), the ad simply closes on click.
+            CustomIntViewActivity.customViewModel = model
+            CustomIntViewActivity.myCallback = MyCallback { MyCallBackMethod() }
+            CustomIntViewActivity.myCallback1 = null
+            activity.startActivity(Intent(activity, CustomIntViewActivity::class.java))
         } else {
             MyFileApp.isInterstitialAdsShowing = false
             MyFileApp.visibleCustomView = false
@@ -585,20 +607,20 @@ object FlowManage {
         view.alpha = 1f
         view.cameraDistance = view.resources.displayMetrics.density * 12000f
 
-        val revolve = ObjectAnimator.ofFloat(view, View.ROTATION_X, 0f, 360f).apply {
-            duration = 1200L
+        val revolve = ObjectAnimator.ofFloat(view, View.ROTATION_Y, 0f, 360f).apply {
+            duration = 2200L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.RESTART
             interpolator = LinearInterpolator()
         }
-        val squeeze = ObjectAnimator.ofFloat(view, View.SCALE_Y, 1f, 0.78f, 1f).apply {
-            duration = 1200L
+        val squeeze = ObjectAnimator.ofFloat(view, View.SCALE_X, 1f, 0.82f, 1f).apply {
+            duration = 2200L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.RESTART
             interpolator = LinearInterpolator()
         }
-        val drift = ObjectAnimator.ofFloat(view, View.TRANSLATION_Y, 0f, -2.5f, 0f).apply {
-            duration = 1200L
+        val drift = ObjectAnimator.ofFloat(view, View.TRANSLATION_X, 0f, 1.5f, 0f).apply {
+            duration = 2200L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.RESTART
             interpolator = AccelerateDecelerateInterpolator()

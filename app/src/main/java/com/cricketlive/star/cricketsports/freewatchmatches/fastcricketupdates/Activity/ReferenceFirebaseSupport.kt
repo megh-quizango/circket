@@ -1,5 +1,6 @@
 package com.cricketlive.star.cricketsports.freewatchmatches.fastcricketupdates.Activity
 
+import android.util.Log
 import android.os.Handler
 import android.os.Looper
 import com.google.firebase.database.DataSnapshot
@@ -8,10 +9,14 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.personal.sdk.AdConstValue
 import com.personal.sdk.Ad_SharedPref
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.Serializable
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+
+private const val STREAMING_API_TAG = "ReferenceStreaming"
 
 internal data class FirebaseUrlOption(
     val name: String,
@@ -73,6 +78,7 @@ internal object ReferenceFirebaseLiveStore {
 
         Thread {
             val result = runCatching { fetchLeague() }
+            result.onFailure { Log.e(STREAMING_API_TAG, "Streaming config fetch failed", it) }
             result.onSuccess { league -> cachedLeague = league }
             val callbacks = pendingCallbacks.toList()
             pendingCallbacks.clear()
@@ -94,6 +100,7 @@ internal object ReferenceFirebaseLiveStore {
         )
         val latch = CountDownLatch(1)
         var result: Result<FirebaseLeagueData>? = null
+        Log.d(STREAMING_API_TAG, "Streaming request baseUrl=$baseUrl nodeName=$nodeName")
 
         FirebaseDatabase.getInstance(baseUrl)
             .getReference(nodeName)
@@ -101,6 +108,7 @@ internal object ReferenceFirebaseLiveStore {
                 object : ValueEventListener {
                     override fun onDataChange(snapshot: DataSnapshot) {
                         result = if (snapshot.exists()) {
+                            snapshotToPrettyJson(snapshot)?.let { logStreamingPayload("Streaming Firebase response", it) }
                             runCatching { parseLeague(snapshot) }
                         } else {
                             Result.failure(IllegalStateException("Live streaming node is empty"))
@@ -165,6 +173,23 @@ internal object ReferenceFirebaseLiveStore {
         Ad_SharedPref.putInteger(AdConstValue.Channel_Logo_Hide_Bottom, league.channelLogoHideBottom)
         Ad_SharedPref.putString(AdConstValue.App_Not_Streaming_Status, if (league.matches.isEmpty()) "1" else "0")
 
+        Log.d(
+            STREAMING_API_TAG,
+            "Parsed league name=${league.leagueName} matches=${league.matches.size} commonLink=${league.commonStreamingLink}",
+        )
+        league.matches.forEachIndexed { matchIndex, match ->
+            Log.d(
+                STREAMING_API_TAG,
+                "Parsed match[$matchIndex] title=${match.matchName} tvName=${match.tvName} urls=${match.urls.size} banner=${match.banner}",
+            )
+            match.urls.forEachIndexed { urlIndex, option ->
+                Log.d(
+                    STREAMING_API_TAG,
+                    "Parsed url[$matchIndex][$urlIndex] name=${option.name} link=${option.link} web=${option.web} banner=${option.banner} redirect=${option.isRedirect} hideLogo=${option.hideLogo} hideBottom=${option.hideBottomLogo}",
+                )
+            }
+        }
+
         return league
     }
 }
@@ -191,3 +216,50 @@ private fun DataSnapshot.booleanChild(name: String, default: Boolean = false): B
         is String -> value.equals("true", ignoreCase = true) || value == "1"
         else -> default
     }
+
+private fun snapshotToPrettyJson(snapshot: DataSnapshot): String? {
+    val value = snapshotToJsonValue(snapshot) ?: return null
+    return when (value) {
+        is JSONObject -> value.toString(2)
+        is JSONArray -> value.toString(2)
+        else -> value.toString()
+    }
+}
+
+private fun snapshotToJsonValue(snapshot: DataSnapshot): Any? {
+    if (!snapshot.hasChildren()) {
+        return snapshot.value
+    }
+
+    val children = snapshot.children.toList()
+    val isArrayLike = children.all { it.key?.toIntOrNull() != null }
+    return if (isArrayLike) {
+        JSONArray().apply {
+            children.sortedBy { it.key?.toIntOrNull() ?: Int.MAX_VALUE }
+                .forEach { put(snapshotToJsonValue(it)) }
+        }
+    } else {
+        JSONObject().apply {
+            children.forEach { child ->
+                put(child.key ?: "", snapshotToJsonValue(child))
+            }
+        }
+    }
+}
+
+private fun logStreamingPayload(label: String, payload: String) {
+    val normalized = payload.trim()
+    if (normalized.isEmpty()) {
+        Log.d(STREAMING_API_TAG, "$label: <empty>")
+        return
+    }
+    val chunkSize = 3000
+    var index = 0
+    var chunkNumber = 1
+    while (index < normalized.length) {
+        val end = minOf(index + chunkSize, normalized.length)
+        Log.d(STREAMING_API_TAG, "$label [$chunkNumber]: ${normalized.substring(index, end)}")
+        index = end
+        chunkNumber += 1
+    }
+}

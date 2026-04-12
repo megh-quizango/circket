@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -384,7 +385,11 @@ class MainActivity : BaseLayoutActivity(R.layout.activity_main) {
     }
 
     override fun handleBackNavigation() {
-        showReferenceExitBottomSheet()
+        if (isTaskRoot) {
+            showReferenceExitBottomSheet()
+        } else {
+            finishWithInterstitial()
+        }
     }
 }
 
@@ -750,24 +755,25 @@ class MatchListFragment : Fragment(R.layout.ipl_fragment_home) {
         val mode = MatchMode.valueOf(requireArguments().getString(ARG_MODE, MatchMode.LIVE.name))
         val recyclerView = view.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.recyclerView_home)
         val empty = view.findViewById<TextView>(R.id.txt_nodata)
+        val progress = view.findViewById<ProgressBar>(R.id.progress_loading)
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        empty.text = when (mode) {
-            MatchMode.LIVE -> "Loading live matches..."
-            MatchMode.COMPLETE -> "Loading results..."
-            MatchMode.UPCOMING -> "Loading upcoming matches..."
-        }
-        empty.show(true)
+        recyclerView.show(false)
+        progress.show(true)
+        empty.show(false)
         ReferenceCricketApiStore.loadMatches(mode, forceRefresh = true) { result ->
             if (!isAdded) return@loadMatches
-            val items = result.getOrElse { ReferenceCatalog.matches(mode) }
-            recyclerView.adapter = MatchListAdapter(items) { requireContext().openMatch(it) }
+            val items = result.getOrElse { emptyList() }
+            val keepLoading = items.isEmpty() && (mode == MatchMode.LIVE || mode == MatchMode.UPCOMING)
+            recyclerView.adapter = MatchListAdapter(items) { requireActivity().openMatch(it) }
+            recyclerView.show(items.isNotEmpty())
+            progress.show(keepLoading)
             empty.text = when {
                 items.isNotEmpty() -> ""
-                mode == MatchMode.LIVE -> "No Live Match"
                 mode == MatchMode.COMPLETE -> "No Results"
-                else -> "No Upcoming Match"
+                mode == MatchMode.LIVE -> "Loading live matches..."
+                else -> "Loading upcoming matches..."
             }
-            empty.show(items.isEmpty())
+            empty.show(items.isEmpty() && mode == MatchMode.COMPLETE)
         }
     }
 
@@ -797,15 +803,18 @@ class ScheduleListFragment : Fragment(R.layout.ipl_fragment_home) {
         super.onViewCreated(view, savedInstanceState)
         val recyclerView = view.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.recyclerView_home)
         val empty = view.findViewById<TextView>(R.id.txt_nodata)
+        val progress = view.findViewById<ProgressBar>(R.id.progress_loading)
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        empty.text = "Loading schedule..."
-        empty.show(true)
+        recyclerView.show(false)
+        progress.show(true)
+        empty.show(false)
         ReferenceCricketApiStore.loadMatches(MatchMode.UPCOMING, forceRefresh = true) { result ->
             if (!isAdded) return@loadMatches
-            val items = result.getOrElse { ReferenceCatalog.matches(MatchMode.UPCOMING) }
-            recyclerView.adapter = ScheduleAdapter(items) { requireContext().openMatch(it) }
-            empty.text = if (items.isEmpty()) "No schedule available" else ""
-            empty.show(items.isEmpty())
+            val items = result.getOrElse { emptyList() }
+            recyclerView.adapter = ScheduleAdapter(items) { requireActivity().openMatch(it) }
+            recyclerView.show(items.isNotEmpty())
+            progress.show(items.isEmpty())
+            empty.show(false)
         }
     }
 }
@@ -1283,7 +1292,12 @@ private class MatchListAdapter(
 
 private class MatchCardHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
     fun bind(item: MatchCard, onClick: (MatchCard) -> Unit) {
-        itemView.setOnClickListener { onClick(item) }
+        val clickListener = View.OnClickListener { onClick(item) }
+        itemView.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.card_match_item)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.ly_current_mt)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.frame)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.click)?.setOnClickListener(clickListener)
         itemView.findViewById<TextView?>(R.id.MT_Series_name_tv)?.text = item.series
         itemView.findViewById<TextView?>(R.id.MT_result_tv)?.text = item.status
         itemView.findViewById<TextView?>(R.id.MT_T1_name)?.text = item.home.name
@@ -1325,7 +1339,12 @@ private class ScheduleAdapter(
 
 private class ScheduleHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
     fun bind(item: MatchCard, onClick: (MatchCard) -> Unit) {
-        itemView.setOnClickListener { onClick(item) }
+        val clickListener = View.OnClickListener { onClick(item) }
+        itemView.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.card_match_item)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.ly_current_mt)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.frame)?.setOnClickListener(clickListener)
+        itemView.findViewById<View?>(R.id.click)?.setOnClickListener(clickListener)
         itemView.findViewById<TextView?>(R.id.txt_item_series)?.text = item.series
         itemView.findViewById<TextView?>(R.id.txt_item_matchNo)?.text = item.title
         itemView.findViewById<TextView?>(R.id.txt_item_venue)?.text = item.venue

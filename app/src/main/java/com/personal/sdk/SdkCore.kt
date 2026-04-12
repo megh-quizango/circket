@@ -16,7 +16,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.android.gms.ads.MobileAds
+import com.onesignal.OneSignal
+import com.onesignal.debug.LogLevel
 import com.personal.sdk.BrowserCustomTab.CustomAppOpenViewActivity
 import com.personal.sdk.BrowserCustomTab.CustomViewModel
 
@@ -93,6 +97,10 @@ object AdConstValue {
     const val Custom_Tab_Count = "Custom_Tab_Count"
     const val Custom_Tab_Weighted_Urls = "Custom_Tab_Weighted_Urls"
 }
+
+private const val ONESIGNAL_APP_ID = "2e844d8f-465d-49da-9dd2-1ff0ee7d4101"
+private const val REFERENCE_DEFAULTS_VERSION = 1
+private const val REFERENCE_DEFAULTS_VERSION_KEY = "reference_defaults_version"
 
 fun interface MyCallback {
     fun callbackCall()
@@ -207,15 +215,23 @@ class MyFileApp : Application(), Application.ActivityLifecycleCallbacks, Lifecyc
     }
 
     private var currentActivity: Activity? = null
+    private val firebaseAnalytics by lazy { FirebaseAnalytics.getInstance(this) }
+    private val firebaseCrashlytics by lazy { FirebaseCrashlytics.getInstance() }
 
     override fun onCreate() {
         super.onCreate()
         Ad_SharedPref.init(this)
         ReferenceRemoteConfigDefaults.apply(this)
-        ReferenceCustomTabDbConfig.initialize(this)
         registerActivityLifecycleCallbacks(this)
-        MobileAds.initialize(this) {}
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+
+        firebaseCrashlytics.setCrashlyticsCollectionEnabled(true)
+
+        Handler(Looper.getMainLooper()).post {
+            OneSignal.Debug.logLevel = LogLevel.NONE
+            OneSignal.initWithContext(this, ONESIGNAL_APP_ID)
+            MobileAds.initialize(this) {}
+        }
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
@@ -229,6 +245,7 @@ class MyFileApp : Application(), Application.ActivityLifecycleCallbacks, Lifecyc
 
     override fun onActivityResumed(activity: Activity) {
         currentActivity = activity
+        logScreenEvent(activity)
         if (ignoreNextResumeAppOpen) {
             ignoreNextResumeAppOpen = false
             isActivityPausedAfter = false
@@ -258,6 +275,27 @@ class MyFileApp : Application(), Application.ActivityLifecycleCallbacks, Lifecyc
         }
         isActivityPausedAfter = true
     }
+
+    private fun logScreenEvent(activity: Activity) {
+        val screenClass = activity::class.java.name
+        val screenName = activity::class.java.simpleName.ifBlank { screenClass.substringAfterLast('.') }
+
+        firebaseCrashlytics.setCustomKey("last_screen", screenName)
+        firebaseAnalytics.logEvent(
+            FirebaseAnalytics.Event.SCREEN_VIEW,
+            Bundle().apply {
+                putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
+                putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenClass)
+            },
+        )
+        firebaseAnalytics.logEvent(
+            "screen_open",
+            Bundle().apply {
+                putString("screen_name", screenName)
+                putString("screen_class", screenClass)
+            },
+        )
+    }
 }
 
 open class BaseSplashActivity : AppCompatActivity() {
@@ -283,9 +321,12 @@ open class BaseSplashActivity : AppCompatActivity() {
         remoteAppId: String,
         onComplete: () -> Unit,
     ) {
+        // Always ensure in-memory ad assets are available (defaults), then refresh them from the legacy DB.
         ReferenceRemoteConfigDefaults.apply(context)
-        ReferenceCustomTabDbConfig.initialize(context)
-        Handler(Looper.getMainLooper()).postDelayed(onComplete, 1400L)
+        ReferenceLegacyAdsDbConfig.initialize(context, remoteAppId)
+        // Kick off chrome-tabs config load early so first launch can show tabs immediately.
+        ReferenceCustomTabDbConfig.initialize(context, forceRefresh = true)
+        Handler(Looper.getMainLooper()).postDelayed(onComplete, 250L)
     }
 
     protected fun openExternalUrl(url: String) {
@@ -301,94 +342,91 @@ open class BaseSplashActivity : AppCompatActivity() {
 }
 
 private object ReferenceRemoteConfigDefaults {
-    private var applied = false
-
     fun apply(context: Context) {
-        if (applied) return
         Ad_SharedPref.init(context)
+        val needsOneTimeDefaults = Ad_SharedPref.getInteger(REFERENCE_DEFAULTS_VERSION_KEY, 0) != REFERENCE_DEFAULTS_VERSION
 
-        Ad_SharedPref.putString(AdConstValue.App_Screen, "123")
-        Ad_SharedPref.putString(AdConstValue.Start_Screen_Status, "1")
-        Ad_SharedPref.putBoolean(AdConstValue.isAdmobType, true)
-        Ad_SharedPref.putInteger(AdConstValue.app_adShowStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.app_adLiveMode, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_LaunchScreen, 1)
-        Ad_SharedPref.putString(AdConstValue.AppOpen_Splash_Setting, "3")
-        Ad_SharedPref.putInteger(AdConstValue.AppOpen_Status, 4)
-        Ad_SharedPref.putInteger(AdConstValue.AnimationAdStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Exit_Dialog_Ads_Status, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Extra_Screen_Status, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_Live_Streaming_Status, 1)
-        Ad_SharedPref.putString(AdConstValue.App_Live_Streaming_Api, "https://all-crickets-apps-default-rtdb.firebaseio.com/")
-        Ad_SharedPref.putString(AdConstValue.App_Live_Streaming_Api_Name, "Live_Cricket_TV_Channel")
-        Ad_SharedPref.putString(AdConstValue.Common_Streaming_Link, "")
-        Ad_SharedPref.putString(AdConstValue.Image_Hide_Logo, "0")
-        Ad_SharedPref.putInteger(AdConstValue.App_Streaming_Player_Status, 2)
-        Ad_SharedPref.putInteger(AdConstValue.App_Direct_TV_Mode, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Ads_CountDown, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Channel_Logo_Hide, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Channel_Logo_Hide_Bottom, 0)
-        Ad_SharedPref.putString(AdConstValue.App_Not_Streaming_Status, "0")
-        Ad_SharedPref.putInteger(AdConstValue.App_Fantasy_Screen, 1)
-        Ad_SharedPref.putString(AdConstValue.App_Fantasy_Base_Url, "http://cricket11.in.net/cricket/")
-        Ad_SharedPref.putString(
-            AdConstValue.Cricket_Tournament,
-            "ICC T20 World Cup , ICC Trophy , IPL 2026 , WPL 2026 , T20 2026, ICC World Cup , SA tour of IND , SA tour of PAK, NZ tour of IND",
-        )
-        Ad_SharedPref.putString(
-            AdConstValue.Cricket_Players,
-            "Virat Kohli  , Rohit Sharma  , Ravindra Jadeja  , Jasprit Bumrah , Shubman Gill , Kane Williamson , Steve Smith , Shreyas Iyer , Yashasvi Jaiswal , Joe Root , Travis Head , Mitchell Starc",
-        )
-        Ad_SharedPref.putString(
-            AdConstValue.PrivacyPolicy_URL,
-            "https://livecrickettvhd22.blogspot.com/2025/08/privacy-policy.html",
-        )
+        if (needsOneTimeDefaults) {
+            Ad_SharedPref.putString(AdConstValue.App_Screen, "123")
+            Ad_SharedPref.putString(AdConstValue.Start_Screen_Status, "1")
+            Ad_SharedPref.putBoolean(AdConstValue.isAdmobType, true)
+            Ad_SharedPref.putInteger(AdConstValue.app_adShowStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.app_adLiveMode, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_LaunchScreen, 1)
+            Ad_SharedPref.putString(AdConstValue.AppOpen_Splash_Setting, "3")
+            Ad_SharedPref.putInteger(AdConstValue.AppOpen_Status, 4)
+            Ad_SharedPref.putInteger(AdConstValue.AnimationAdStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Exit_Dialog_Ads_Status, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Extra_Screen_Status, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_Live_Streaming_Status, 1)
+            Ad_SharedPref.putString(AdConstValue.App_Live_Streaming_Api, "https://all-crickets-apps-default-rtdb.firebaseio.com/")
+            Ad_SharedPref.putString(AdConstValue.App_Live_Streaming_Api_Name, "Live_Cricket_TV_Channel")
+            Ad_SharedPref.putString(AdConstValue.Common_Streaming_Link, "")
+            Ad_SharedPref.putString(AdConstValue.Image_Hide_Logo, "0")
+            Ad_SharedPref.putInteger(AdConstValue.App_Streaming_Player_Status, 2)
+            Ad_SharedPref.putInteger(AdConstValue.App_Direct_TV_Mode, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Ads_CountDown, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Channel_Logo_Hide, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Channel_Logo_Hide_Bottom, 0)
+            Ad_SharedPref.putString(AdConstValue.App_Not_Streaming_Status, "0")
+            Ad_SharedPref.putInteger(AdConstValue.App_Fantasy_Screen, 1)
+            Ad_SharedPref.putString(AdConstValue.App_Fantasy_Base_Url, "http://cricket11.in.net/cricket/")
+            Ad_SharedPref.putString(
+                AdConstValue.Cricket_Tournament,
+                "ICC T20 World Cup , ICC Trophy , IPL 2026 , WPL 2026 , T20 2026, ICC World Cup , SA tour of IND , SA tour of PAK, NZ tour of IND",
+            )
+            Ad_SharedPref.putString(
+                AdConstValue.Cricket_Players,
+                "Virat Kohli  , Rohit Sharma  , Ravindra Jadeja  , Jasprit Bumrah , Shubman Gill , Kane Williamson , Steve Smith , Shreyas Iyer , Yashasvi Jaiswal , Joe Root , Travis Head , Mitchell Starc",
+            )
+            Ad_SharedPref.putString(
+                AdConstValue.PrivacyPolicy_URL,
+                "https://www.freeprivacypolicy.com/live/56e50f49-ab22-42d6-b9e5-9b486f98296b",
+            )
 
-        Ad_SharedPref.putInteger(AdConstValue.Back_Inter_Status, 4)
-        Ad_SharedPref.putInteger(AdConstValue.BackClick, 2)
-        Ad_SharedPref.putInteger(AdConstValue.BackTimer, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Forward_Inter_Status, 4)
-        Ad_SharedPref.putInteger(AdConstValue.ForwardClick, 2)
-        Ad_SharedPref.putInteger(AdConstValue.ForwardTimer, 0)
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomAdBackClick, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomAdFrontClick, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Back_Inter_Status, 4)
+            Ad_SharedPref.putInteger(AdConstValue.BackClick, 2)
+            Ad_SharedPref.putInteger(AdConstValue.BackTimer, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Forward_Inter_Status, 4)
+            Ad_SharedPref.putInteger(AdConstValue.ForwardClick, 2)
+            Ad_SharedPref.putInteger(AdConstValue.ForwardTimer, 0)
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomAdBackClick, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomAdFrontClick, 1)
 
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomAdStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomAppOpenStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomInterstitialStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_CustomNativeBannerStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.App_MyAppCustAdStatus, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Banner_Status, 4)
-        Ad_SharedPref.putInteger(AdConstValue.Native_Status, 4)
-        Ad_SharedPref.putInteger(AdConstValue.Native_Banner_OnCreate_Resume_Status, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Native_Button_Status, 1)
-        Ad_SharedPref.putInteger(AdConstValue.RatingDialog_Count, 3)
-        Ad_SharedPref.putString(AdConstValue.app_nativeBGColor, "191C2D")
-        Ad_SharedPref.putString(AdConstValue.app_nativeButtonColor, "FFFFFF")
-        Ad_SharedPref.putString(AdConstValue.app_nativeButtonTextColor, "0F1222")
-        Ad_SharedPref.putString(AdConstValue.app_nativeDisColor, "FFFFFF")
-        Ad_SharedPref.putString(AdConstValue.app_nativeTitleColor, "FFFFFF")
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomAdStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomAppOpenStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomInterstitialStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_CustomNativeBannerStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.App_MyAppCustAdStatus, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Banner_Status, 4)
+            Ad_SharedPref.putInteger(AdConstValue.Native_Status, 4)
+            Ad_SharedPref.putInteger(AdConstValue.Native_Banner_OnCreate_Resume_Status, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Native_Button_Status, 1)
+            Ad_SharedPref.putInteger(AdConstValue.RatingDialog_Count, 3)
+            Ad_SharedPref.putString(AdConstValue.app_nativeBGColor, "191C2D")
+            Ad_SharedPref.putString(AdConstValue.app_nativeButtonColor, "FFFFFF")
+            Ad_SharedPref.putString(AdConstValue.app_nativeButtonTextColor, "0F1222")
+            Ad_SharedPref.putString(AdConstValue.app_nativeDisColor, "FFFFFF")
+            Ad_SharedPref.putString(AdConstValue.app_nativeTitleColor, "FFFFFF")
 
-        Ad_SharedPref.putString(AdConstValue.Qureca_Background_Color, "182135")
-        Ad_SharedPref.putString(AdConstValue.Qureca_Text_Color, "FFFFFF")
-        Ad_SharedPref.putString(AdConstValue.Qureca_Toolbar_Color, "FFFFFF")
-        Ad_SharedPref.putBoolean(AdConstValue.Custom_Tab_Enabled, true)
-        Ad_SharedPref.putInteger(AdConstValue.Custom_Tab_Count, 2)
-        Ad_SharedPref.putString(
-            AdConstValue.Custom_Tab_Weighted_Urls,
-            "50\u001Fhttps://www.punogames.com/\u001E50\u001Fhttps://centraljankari.in/",
-        )
-        Ad_SharedPref.putString(AdConstValue.Custom_Tab_Url_1, "https://www.punogames.com/")
-        Ad_SharedPref.putString(AdConstValue.Custom_Tab_Url_2, "https://centraljankari.in/")
-        Ad_SharedPref.putString(AdConstValue.AdMob_AppOpen, "")
-        Ad_SharedPref.putString(AdConstValue.AdMob_AppOpen1, "")
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_Countdown, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_PageShowCount, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_Inter_Redirect, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_AppOpen_Redirect, 1)
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_Link_Showing, 0)
-        Ad_SharedPref.putInteger(AdConstValue.Qureca_WebView_Redirect, 0)
-        Ad_SharedPref.putString(AdConstValue.Redirect_Skip, "0")
+            Ad_SharedPref.putString(AdConstValue.Qureca_Background_Color, "182135")
+            Ad_SharedPref.putString(AdConstValue.Qureca_Text_Color, "FFFFFF")
+            Ad_SharedPref.putString(AdConstValue.Qureca_Toolbar_Color, "FFFFFF")
+            Ad_SharedPref.putBoolean(AdConstValue.Custom_Tab_Enabled, true)
+            Ad_SharedPref.putInteger(AdConstValue.Custom_Tab_Count, 2)
+            Ad_SharedPref.putString(AdConstValue.Custom_Tab_Weighted_Urls, "")
+            Ad_SharedPref.putString(AdConstValue.Custom_Tab_Url_1, "")
+            Ad_SharedPref.putString(AdConstValue.Custom_Tab_Url_2, "")
+            Ad_SharedPref.putString(AdConstValue.AdMob_AppOpen, "")
+            Ad_SharedPref.putString(AdConstValue.AdMob_AppOpen1, "")
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_Countdown, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_PageShowCount, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_Inter_Redirect, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_AppOpen_Redirect, 1)
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_Link_Showing, 0)
+            Ad_SharedPref.putInteger(AdConstValue.Qureca_WebView_Redirect, 0)
+            Ad_SharedPref.putString(AdConstValue.Redirect_Skip, "0")
+        }
 
         FlowManage.myAnimationViewList.clear()
         FlowManage.animationViewIndex = 0
@@ -463,7 +501,8 @@ private object ReferenceRemoteConfigDefaults {
                 ),
             ),
         )
-
-        applied = true
+        if (needsOneTimeDefaults) {
+            Ad_SharedPref.putInteger(REFERENCE_DEFAULTS_VERSION_KEY, REFERENCE_DEFAULTS_VERSION)
+        }
     }
 }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
@@ -36,6 +37,7 @@ private const val EXTRA_STREAM_URL_LEGACY = "liveStreamingUrl"
 private const val EXTRA_HIDE_LOGO = "HideLogo"
 private const val EXTRA_HIDE_LOGO_BOTTOM = "HideLogoBottom"
 private const val EXTRA_FIREBASE_MATCH_INDEX = "firebase_match_index"
+private const val STREAM_ACTIVITY_TAG = "ReferencePlayer"
 
 internal data class StreamOption(
     val label: String,
@@ -61,6 +63,7 @@ class FirstPageActivity : BaseLayoutActivity(R.layout.activity_start) {
         findViewById<ImageView>(R.id.livescore)?.setOnClickListener { openScreen<MainActivity>() }
         findViewById<ImageView>(R.id.liveTv)?.setOnClickListener { openScreen<TournamentListActivity>() }
         findViewById<ImageView>(R.id.ivFantasy)?.setOnClickListener { openScreen<FantasyActivity>() }
+        findViewById<ImageView>(R.id.ivUpcoming)?.setOnClickListener { openScreen<SchedulesActivity>() }
     }
 
     override fun onResume() {
@@ -82,22 +85,24 @@ class FirstPageActivity : BaseLayoutActivity(R.layout.activity_start) {
 
         if (showMiddleBanner) {
             findViewById<View>(R.id.ad_main2)?.visibility = View.VISIBLE
-            if (onResume) {
-                FlowManage.showOnResumeNativeView(
-                    activity = this,
-                    container = findViewById(R.id.native_container2),
-                    placeholder = findViewById(R.id.native_space_img2),
-                    shouldShow = false,
-                    nativeType = FlowManage.NATIVE_BIG,
-                )
-            } else {
-                FlowManage.showNativeView(
-                    activity = this,
-                    container = findViewById(R.id.native_container2),
-                    placeholder = findViewById(R.id.native_space_img2),
-                    shouldShow = false,
-                    nativeType = FlowManage.NATIVE_BIG,
-                )
+            findViewById<View>(R.id.ad_main2)?.post {
+                if (onResume) {
+                    FlowManage.showOnResumeNativeView(
+                        activity = this,
+                        container = findViewById(R.id.native_container2),
+                        placeholder = findViewById(R.id.native_space_img2),
+                        shouldShow = false,
+                        nativeType = FlowManage.NATIVE_BIG,
+                    )
+                } else {
+                    FlowManage.showNativeView(
+                        activity = this,
+                        container = findViewById(R.id.native_container2),
+                        placeholder = findViewById(R.id.native_space_img2),
+                        shouldShow = false,
+                        nativeType = FlowManage.NATIVE_BIG,
+                    )
+                }
             }
         } else {
             findViewById<View>(R.id.ad_main2)?.visibility = View.GONE
@@ -143,7 +148,8 @@ class FantasyActivity : BaseLayoutActivity(R.layout.don_activity_fantasy) {
                     bannerUrl = it.bannerUrl,
                 )
             }
-            bind(if (items.isNotEmpty()) items else fantasyCards())
+            placeholder.text = if (result.isSuccess) "No Data Found !" else "Fantasy data unavailable"
+            bind(items)
         }
     }
 }
@@ -191,6 +197,7 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
         val titleView = findViewById<TextView>(R.id.titlename)
         val defaultBanner = findViewById<ImageView>(R.id.ivMoreAppBanner)
         val backgroundBanner = findViewById<ImageView>(R.id.ivBg)
+        val defaultBannerProgress = findViewById<View>(R.id.probar)
         val logoLeft = findViewById<ImageView>(R.id.ivHideChannelLogoLeft)
         val logoRight = findViewById<ImageView>(R.id.ivHideChannelLogoRight)
         val logoLeftBottom = findViewById<ImageView>(R.id.ivHideChannelLogoLeftBottom)
@@ -234,9 +241,10 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
         fun renderFirebaseMatch(league: FirebaseLeagueData, match: FirebaseLiveMatch) {
             val commonLink = league.commonStreamingLink
             val options = match.urls.mapIndexed { index, url ->
+                val resolvedStreamingUrl = resolveFirebaseStreamUrl(commonLink, url)
                 StreamOption(
                     label = url.name.ifBlank { defaultLabelFor(index) },
-                    url = commonLink.ifBlank { url.link },
+                    url = resolvedStreamingUrl,
                     hideLogo = url.hideLogo,
                     hideBottomLogo = url.hideBottomLogo,
                     webUrl = url.web,
@@ -244,10 +252,12 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
                     isRedirect = url.isRedirect,
                 )
             }
+            val buttonOptions = mirrorOptionsForQualityRows(options)
 
             titleView?.text = league.leagueName.ifBlank { match.tvName.ifBlank { match.matchName } }
             defaultBanner?.loadRemoteImage(match.banner.ifBlank { league.banner }, R.drawable.dk_no_more_banner)
             backgroundBanner?.loadRemoteImage(match.banner.ifBlank { league.banner }, R.drawable.dk_no_more_banner)
+            defaultBannerProgress?.visibility = View.GONE
 
             if (league.appDirectTvMode == 1) {
                 options.firstOrNull { it.url.isNotBlank() }?.let(::loadPreview) ?: run {
@@ -269,7 +279,7 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
 
             buttonIds.forEachIndexed { index, id ->
                 findViewById<TextView>(id)?.apply {
-                    val option = options.getOrNull(index)
+                    val option = buttonOptions.getOrNull(index)
                     visibility = if (option == null) View.GONE else View.VISIBLE
                     if (option == null) return@apply
                     text = option.label
@@ -289,11 +299,13 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
 
         val renderOptions: (String, List<StreamOption>) -> Unit = { title, options ->
             titleView?.text = title
+            val buttonOptions = mirrorOptionsForQualityRows(options)
             val previewOption = options.firstOrNull { it.url.isNotBlank() }
 
             if (previewOption != null) {
                 defaultBanner?.loadRemoteImage(previewOption.bannerUrl, R.drawable.dk_no_more_banner)
                 backgroundBanner?.loadRemoteImage(previewOption.bannerUrl, R.drawable.dk_no_more_banner)
+                defaultBannerProgress?.visibility = View.GONE
                 loadPreview(previewOption)
             } else {
                 shouldRunStreamTicker = false
@@ -302,12 +314,13 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
                 defaultContainer.visibility = View.VISIBLE
                 fullScreen.visibility = View.GONE
                 previewProgress.visibility = View.GONE
+                defaultBannerProgress?.visibility = View.GONE
                 applyChannelLogoState(0, 0, "", logoLeft, logoRight, logoLeftBottom, logoRightBottom)
             }
 
             buttonIds.forEachIndexed { index, id ->
                 findViewById<TextView>(id)?.apply {
-                    val option = options.getOrNull(index)
+                    val option = buttonOptions.getOrNull(index)
                     visibility = if (option == null) View.GONE else View.VISIBLE
                     if (option == null) return@apply
                     text = option.label.ifBlank { defaultLabelFor(index) }
@@ -384,11 +397,13 @@ class LiveStreamingListActivity : BaseLayoutActivity(R.layout.activity_live_stre
     }
 
     private fun launchStreamDestination(option: StreamOption) {
+        val resolvedTarget = resolveStreamLaunchUrl(option)
+        Log.d(STREAM_ACTIVITY_TAG, "Launching stream option label=${option.label} target=$resolvedTarget web=${option.webUrl} redirect=${option.isRedirect}")
         FlowManage.showInterstitialView(this) {
             startActivity(
                 Intent(this, WebLiveStreamingActivity::class.java)
-                    .putExtra(EXTRA_STREAM_URL, option.url)
-                    .putExtra(EXTRA_STREAM_URL_LEGACY, option.url)
+                    .putExtra(EXTRA_STREAM_URL, resolvedTarget)
+                    .putExtra(EXTRA_STREAM_URL_LEGACY, resolvedTarget)
                     .putExtra(EXTRA_STREAM_TITLE, option.label)
                     .putExtra(EXTRA_HIDE_LOGO, option.hideLogo)
                     .putExtra(EXTRA_HIDE_LOGO_BOTTOM, option.hideBottomLogo),
@@ -704,7 +719,7 @@ class WebLiveStreamingActivity : BaseLayoutActivity(R.layout.activity_web_live_s
     }
 }
 
-private const val STREAM_CUSTOM_TAB_INTERVAL_MS = 60_000L
+private const val STREAM_CUSTOM_TAB_INTERVAL_MS = 30_000L
 
 private class FantasyAdapter(
     private val items: List<FantasyCard>,
@@ -777,19 +792,14 @@ private class PredictionMatchAdapter(
 
 private fun buildStreamingOptions(): List<StreamOption> {
     val fallback = Ad_SharedPref.getString(AdConstValue.Common_Streaming_Link, "")
+        .takeUnless(::looksLikeFirebaseConfigUrl)
+        .orEmpty()
     val labels = listOf("HD 1", "HD 2", "HD 3", "HD 4", "HD 5", "HD 6", "SD 1", "SD 2", "SD 3", "SD 4", "SD 5", "SD 6")
     return labels.mapIndexed { index, label ->
         val keyedUrl = Ad_SharedPref.getString("stream_url_${index + 1}", "")
         StreamOption(label, keyedUrl.ifBlank { fallback })
     }
 }
-
-private fun fantasyCards(): List<FantasyCard> = listOf(
-    FantasyCard("Dream11 Team: MI vs CSK", R.drawable.don_ad_back_blur),
-    FantasyCard("Top Captain Choices For Tonight", R.drawable.dk_no_more_banner),
-    FantasyCard("Grand League Picks And Differential Tips", R.drawable.don_ad_back_blur),
-    FantasyCard("Safe Small-League Combination", R.drawable.dk_no_more_banner),
-)
 
 private fun predictionBannerFor(matchId: Int): Int =
     if (matchId % 2 == 0) R.drawable.dk_no_more_banner else R.drawable.don_ad_back_blur
@@ -803,6 +813,38 @@ private fun teamImageFor(matchId: Int, isHome: Boolean): Int =
 
 private fun defaultLabelFor(index: Int): String =
     if (index < 6) "HD ${index + 1}" else "SD ${index - 5}"
+
+private fun mirrorOptionsForQualityRows(options: List<StreamOption>): List<StreamOption> {
+    if (options.isEmpty()) return emptyList()
+    val baseOptions = options.take(6)
+    val hdOptions = baseOptions.mapIndexed { index, option ->
+        option.copy(label = option.label.ifBlank { "HD ${index + 1}" })
+    }
+    val sdOptions = baseOptions.mapIndexed { index, option ->
+        option.copy(label = option.label.ifBlank { "SD ${index + 1}" })
+    }
+    return hdOptions + sdOptions
+}
+
+private fun resolveStreamLaunchUrl(option: StreamOption): String =
+    option.url.ifBlank { option.webUrl }
+
+private fun resolveFirebaseStreamUrl(commonLink: String, option: FirebaseUrlOption): String {
+    val commonCandidate = commonLink.trim()
+    return when {
+        commonCandidate.isBlank() -> option.link.ifBlank { option.web }
+        looksLikeFirebaseConfigUrl(commonCandidate) -> option.link.ifBlank { option.web }
+        else -> commonCandidate
+    }
+}
+
+private fun looksLikeFirebaseConfigUrl(url: String): Boolean {
+    val normalized = url.trim().lowercase()
+    return normalized.contains("firebaseio.com/") ||
+        normalized.contains("firebasedatabase.app/") ||
+        normalized.contains("-default-rtdb") ||
+        normalized.contains(".json") && normalized.contains("firebase")
+}
 
 private fun ImageView.loadRemoteImage(url: String?, fallbackRes: Int) {
     setImageResource(fallbackRes)
